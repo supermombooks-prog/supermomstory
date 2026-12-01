@@ -3820,8 +3820,10 @@ function renderAdminCatalog(){
   const isEnded=(cat)=>cat.dateEnd&&cat.dateEnd<todayStr;
   const isAdminClosed=(cat)=>cat.closed||(cat.dateStart&&new Date(cat.dateStart+'T00:00:00')<=today2);
   const openCats=cats.filter(c=>!isAdminClosed(c)&&!isEnded(c));
-  const closedCats=cats.filter(c=>isAdminClosed(c)&&!isEnded(c));
-  const endedCats=cats.filter(c=>isEnded(c));
+  // 모집마감·종료된 수업: 개강일 최근순 (개강일 늦은 수업이 위, 같으면 종강일 늦은 순 → 이름순, 개강일 없는 수업은 맨 아래)
+  const byRecentStart=(a,b)=>(b.dateStart||'').localeCompare(a.dateStart||'')||(b.dateEnd||'').localeCompare(a.dateEnd||'')||(a.name||'').localeCompare(b.name||'','ko');
+  const closedCats=cats.filter(c=>isAdminClosed(c)&&!isEnded(c)).sort(byRecentStart);
+  const endedCats=cats.filter(c=>isEnded(c)).sort(byRecentStart);
 
   const renderAdminCard=(cat)=>{
     const cnt=S.enrollments.filter(e=>e.catalogId===cat.id).length;

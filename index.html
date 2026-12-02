@@ -510,13 +510,14 @@ body::after{content:'';position:fixed;bottom:-200px;right:-200px;width:600px;hei
 .th-ccard-n{font-size:11px;color:var(--text-muted);margin-left:auto;flex-shrink:0;}
 .th-ccard-days{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--text-muted);background:var(--surface2);padding:1px 7px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
 .th-series-names{font-size:11px;color:var(--text-muted);margin:-6px 0 8px 40px;}
-.th-ccard-b{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap;}
-.th-ccard-v{font-size:20px;font-weight:900;}
-.th-ccard-v small{font-size:11px;}
+.th-ccard-b{display:flex;align-items:baseline;gap:4px 8px;margin-top:6px;flex-wrap:wrap;}
+.th-ccard-l{font-size:11px;font-weight:800;color:var(--text-muted);margin-right:-4px;}
+.th-ccard-v{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-0.5px;}
+.th-ccard-v small{font-size:12px;margin-left:1px;}
 .th-ccard-a{font-size:11px;color:var(--text-muted);}
 .th-ccard-d{font-size:11px;font-weight:800;margin-left:auto;}
 .th-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--text-muted);margin:6px 2px 0;}
-.th-rank{display:grid;grid-template-columns:24px 110px 1fr 92px;gap:10px;align-items:center;font-size:13px;cursor:pointer;padding:2px 4px;border-radius:6px;}
+.th-rank{display:grid;grid-template-columns:24px 110px 1fr 132px;gap:10px;align-items:center;font-size:13px;cursor:pointer;padding:2px 4px;border-radius:6px;}
 .th-rank:hover{background:var(--surface);}
 .th-rank.on{font-weight:900;}
 .th-rank-n{color:var(--text-muted);font-weight:700;}
@@ -547,7 +548,7 @@ body::after{content:'';position:fixed;bottom:-200px;right:-200px;width:600px;hei
 .th-crank:hover{background:var(--surface);}
 .th-crank-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;}
 .th-ctable{min-width:660px;}
-.th-ctr{display:grid;grid-template-columns:30px minmax(96px,1.2fr) 76px 54px minmax(72px,0.9fr) 80px 76px 56px;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--border);font-size:13px;cursor:pointer;}
+.th-ctr{display:grid;grid-template-columns:30px minmax(110px,1.3fr) 84px 90px minmax(80px,0.9fr) 90px 60px;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--border);font-size:13px;cursor:pointer;}
 .th-ctr:hover{background:var(--surface2);}
 .th-cth{border-top:none;background:var(--surface2);font-size:11px;font-weight:800;color:var(--text-muted);cursor:default;}
 .th-cth:hover{background:var(--surface2);}
@@ -555,6 +556,7 @@ body::after{content:'';position:fixed;bottom:-200px;right:-200px;width:600px;hei
 .th-csort:hover{color:var(--text);}
 .th-csort.on{color:var(--admin);}
 .th-ctr .hl{font-weight:900;color:var(--admin);}
+.th-ctr .th-cavg{font-weight:900;font-size:15px;}
 .th-series{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--surface);}
 .th-series.live{border-color:rgba(34,165,101,0.35);}
 .th-series-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
@@ -567,18 +569,18 @@ body::after{content:'';position:fixed;bottom:-200px;right:-200px;width:600px;hei
   .th-main{padding:18px 16px;}
   .th-tile{min-width:calc(50% - 5px);}
   .th-tile-v{font-size:20px;}
-  .th-rank{grid-template-columns:20px 84px 1fr 78px;font-size:12px;}
+  .th-rank{grid-template-columns:20px 76px 1fr 104px;font-size:12px;}
   .th-crank{grid-template-columns:18px 26px 64px 1fr 74px;gap:7px;font-size:12px;}
   .th-ccards{gap:6px;padding:2px 2px 12px;}
   .th-ccard{min-width:calc(50% - 3px);padding:8px 10px;}
   .th-ccard-h{font-size:13px;}
-  .th-ccard-v{font-size:18px;}
+  .th-ccard-v{font-size:22px;}
   .th-ccard-b{gap:6px;}
   .th-ccard-d{margin-left:0;width:100%;}
   .th-crank img,.th-crank>div:nth-child(2){width:26px!important;height:26px!important;font-size:11px!important;}
   .th-ctable{min-width:0;}
-  .th-ctr{grid-template-columns:18px minmax(64px,1fr) 36px 50px 50px 40px;gap:6px;padding:9px 10px;font-size:12px;}
-  .th-ctr>span:nth-child(3),.th-ctr>span:nth-child(7){display:none!important;}
+  .th-ctr{grid-template-columns:18px minmax(64px,1fr) 56px 50px 40px;gap:6px;padding:9px 10px;font-size:12px;}
+  .th-ctr>span:nth-child(3),.th-ctr>span:nth-child(6){display:none!important;}
   .th-ctr>span:nth-child(2)>*:first-child{display:none!important;}
   .th-ctr small{display:none;}
   .th-cth{font-size:10px;}
@@ -6490,7 +6492,7 @@ function clearAdminHist(type, catId){
 // ═══════════════════════════════════════
 // 강사 히스토리 (Admin) — 강사별로 진행한 모든 수업과 수강 인원
 // ═══════════════════════════════════════
-let _th={sel:'cmp',chart:'class',period:'all',list:'time',q:'',cmpLang:'전체',cmpMetric:'sum',cmpPeriod:'all',cmpSort:'sum',course:-1};
+let _th={sel:'cmp',chart:'class',period:'all',list:'time',q:'',cmpLang:'전체',cmpMetric:'avg',cmpPeriod:'all',cmpSort:'avg',course:-1};
 let _thEntries=[];
 let _thResizeT=null;
 const _TH_ST={live:['진행중','#E3F6EC','#1B7F4B'],soon:['개강 예정','#E6F1FB','#0C447C'],ended:['종료','rgba(136,136,150,0.15)','var(--text-muted)']};
@@ -6541,7 +6543,8 @@ function _thStats(cs){
   const withHC=started.filter(c=>_thHC(c)!==null);
   const sum=withHC.reduce((n,c)=>n+_thHC(c),0);
   return {n:cs.length,live:cs.filter(c=>_thSt(c)==='live').length,soon:cs.filter(c=>_thSt(c)==='soon').length,
-    sum,avg:withHC.length?Math.round(sum/withHC.length*10)/10:0,missing:started.length-withHC.length,
+    sum,avg:withHC.length?Math.round(sum/withHC.length*10)/10:0,entered:withHC.length,missing:started.length-withHC.length,
+    avg1y:(()=>{const d=new Date();d.setFullYear(d.getFullYear()-1);const y1=_hwYmd(d);const v=withHC.filter(c=>(c.dateStart||'')>=y1).map(_thHC);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null;})(),
     first:cs.map(c=>c.dateStart).filter(Boolean).sort()[0]||''};
 }
 function _thAvatar(e,size){
@@ -6586,7 +6589,7 @@ function _thRenderList(){
   const shown=ents.filter(e=>!isHid(e)), hid=ents.filter(isHid);
   const item=(e,hidden)=>{const cs=_thCatsOf(e);const s=_thStats(cs);const idx=_thEntries.indexOf(e);
     const ls=_thLangsOf(cs);
-    const info=(ls.length>1?ls.join('·')+' · ':'')+(cs.length?`수업 ${s.n}개 · 누적 ${s.sum}명`:'진행한 수업 없음');
+    const info=(ls.length>1?ls.join('·')+' · ':'')+(cs.length?`수업 ${s.n}개${s.entered?` · 평균 ${s.avg}명`:''}`:'진행한 수업 없음');
     return `<div class="th-item${e.key===_th.sel?' active':''}${hidden?' th-item-hid':''}" onclick="thSelect(${idx})">${_thAvatar(e,38)}
       <div style="flex:1;min-width:0;"><div class="th-item-name">${e.name}${s.live?' <span style="color:#22a565;font-size:10px;">●</span>':''}</div>
       <div class="th-item-sub">${hidden?`${e.lang!=='기타'?flagInline(e.lang):''}${e.lang} · `:''}${info}</div></div></div>`;};
@@ -6616,17 +6619,17 @@ function _thRenderDetail(){
     <div style="min-width:0;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-size:26px;font-weight:900;">${e.name}</span>${_thLangPills(e)}</div>
     ${e.t&&e.t.tagline?`<div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${e.t.tagline}</div>`:''}</div></div>
     <div class="th-tiles">
+      ${_thTile('📊','수업당 평균',s.entered?s.avg+'명':'–','','var(--admin)')}
+      ${_thTile('📈','최근 1년 평균',s.avg1y!==null?s.avg1y+'명':'–',s.avg1y!==null&&s.entered?(s.avg1y>=s.avg?`<span style="color:#1B7F4B;font-weight:700;">전체 평균보다 ▲${Math.round((s.avg1y-s.avg)*10)/10}</span>`:`<span style="color:#c0392b;font-weight:700;">전체 평균보다 ▼${Math.round((s.avg-s.avg1y)*10)/10}</span>`):'')}
       ${_thTile('📚','총 수업',s.n+'개',[s.live?'진행중 '+s.live:'',s.soon?'예정 '+s.soon:''].filter(Boolean).join(' · '))}
-      ${_thTile('👥','누적 수강 인원',s.sum+'명',s.missing?`<span style="color:var(--danger);">인원 미입력 ${s.missing}개</span>`:'개강한 수업 기준','var(--admin)')}
-      ${_thTile('📊','수업당 평균',s.avg+'명')}
       ${_thTile('🗓','첫 수업',s.first?`${s.first.slice(0,4)}.${+s.first.slice(5,7)}`:'-')}
     </div>`;
   if(!cs.length){box.innerHTML=header+`<div style="padding:40px 10px;text-align:center;color:var(--text-muted);font-size:14px;">아직 이 강사 이름으로 등록된 수업이 없습니다<br><span style="font-size:12px;">수업 카탈로그에서 강사 이름이 정확히 같은지 확인해주세요</span></div>`;return;}
   const multiCourse=_thCourses(cs).length>1;
   const legend=_th.chart==='class'?(multiCourse?`<span>막대 색 = 과목 · 옅은 막대 = 개강 예정 · 점선 = 인원 미입력 · 위 과목 카드를 누르면 그 과목 기수만</span>`
       :`<span><b style="color:#eba3c4;">■</b> 종료</span><span><b style="color:#22a565;">■</b> 진행중</span><span><b style="color:#8fb3ef;">■</b> 개강 예정</span><span>점선 = 인원 미입력</span>`)
-    :_th.chart==='year'?`<span><b style="color:#e85d9a;">■</b> 수강 인원 (개강한 수업)</span><span><b style="color:#8fb3ef;">■</b> 개강 예정 수업</span><span>수업 시작 연도 기준</span>`
-    :`<span>${_th.period==='1y'?'최근 1년':'전체 기간'} 누적 수강 인원 순위 · 개강 예정 수업 제외 · 이름을 누르면 그 강사로 이동</span>`;
+    :_th.chart==='year'?`<span><b style="color:#e85d9a;">■</b> 해마다 수업당 평균 인원</span><span>수업 시작 연도 기준 · 개강 예정 수업은 평균에서 제외</span>`
+    :`<span>${_th.period==='1y'?'최근 1년':'전체 기간'} 수업당 평균 인원 순위 · 이름을 누르면 그 강사로 이동</span>`;
   box.innerHTML=header+`
     <div class="th-ctrl">${_thSeg([['class','📊 수업별'],['year','📅 연도별'],['teachers','👩‍🏫 강사 비교']],_th.chart,'thSetChart')}
       ${_th.chart==='year'?'':`<div class="th-chips">${[['1y','최근 1년'],['all','전체 기간']].map(([k,l])=>`<div class="${_th.period===k?'on':''}" onclick="thSetPeriod('${k}')">${l}</div>`).join('')}</div>`}</div>
@@ -6646,16 +6649,18 @@ function _thDrawChart(e,cs){
 // ── 강사 안의 과목(같은 이름 수업 묶음) — 과목 카드 + 과목 색 막대 ──
 const _TH_PAL=['#e85d9a','#6c8aff','#f59e0b','#10b981','#9b6cff','#ef5350','#14b8c4','#a3a3a3'];
 function _thCourses(cs){
-  return _thCourseGroups(cs).map(gr=>{const list=gr.list;const sum=list.filter(c=>_thSt(c)!=='soon').reduce((a,c)=>a+(_thHC(c)||0),0);
-      return {key:gr.key,name:gr.name,names:gr.names,days:gr.days,lang:list[0].subject||'',list,sumAll:sum,first:list.map(c=>c.dateStart).filter(Boolean).sort()[0]||''};})
-    .sort((a,b)=>_thLangRank(a.lang)-_thLangRank(b.lang)||b.sumAll-a.sumAll||(a.first||'').localeCompare(b.first||''))
+  return _thCourseGroups(cs).map(gr=>{const list=gr.list;
+      const nums=list.filter(c=>_thSt(c)!=='soon').map(_thHC).filter(v=>v!==null);
+      const avg=nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:-1;
+      return {key:gr.key,name:gr.name,names:gr.names,days:gr.days,lang:list[0].subject||'',list,avgAll:avg,first:list.map(c=>c.dateStart).filter(Boolean).sort()[0]||''};})
+    .sort((a,b)=>_thLangRank(a.lang)-_thLangRank(b.lang)||b.avgAll-a.avgAll||(a.first||'').localeCompare(b.first||''))
     .map((x,i)=>({...x,color:_TH_PAL[i%_TH_PAL.length]}));
 }
 function _thCourseStat(list){
   const st=list.slice().sort((a,b)=>(a.dateStart||'').localeCompare(b.dateStart||''));
   const started=st.filter(c=>_thSt(c)!=='soon');const nums=started.map(_thHC).filter(v=>v!==null);const sum=nums.reduce((a,b)=>a+b,0);
   const filled=started.filter(c=>_thHC(c)!==null);
-  return {n:st.length,sum,avg:nums.length?Math.round(sum/nums.length*10)/10:0,
+  return {n:st.length,sum,avg:nums.length?Math.round(sum/nums.length*10)/10:0,entered:nums.length,miss:started.length-nums.length,
     last:filled.length?_thHC(filled[filled.length-1]):null,prev:filled.length>1?_thHC(filled[filled.length-2]):null};
 }
 function thSetCourse(i){_th.course=i;const e=_thEntries.find(x=>x.key===_th.sel);if(e)_thDrawChart(e,_thCatsOf(e));}
@@ -6670,7 +6675,8 @@ function _thChartCourse(cs,W){
   const card=(name,color,s,idx,on,days,names)=>{const diff=(idx>=0&&s.last!==null&&s.prev!==null)?s.last-s.prev:null;
     return `<div class="th-ccard${on?' on':''}" style="${on?`border-color:${color};box-shadow:0 4px 14px ${color}33;`:''}" onclick="thSetCourse(${idx})"${names&&names.length>1?` title="묶인 수업 이름: ${names.join(', ')}"`:''}>
       <div class="th-ccard-h"><span style="width:10px;height:10px;border-radius:3px;background:${color};flex-shrink:0;"></span><b>${name}</b>${days?`<span class="th-ccard-days">${days}</span>`:''}</div>
-      <div class="th-ccard-b"><span class="th-ccard-v" style="color:${idx<0?'var(--text)':color};">${s.sum}<small>명</small></span><span class="th-ccard-a">${s.n}번 · 평균 ${s.avg}명</span>
+      <div class="th-ccard-b"><span class="th-ccard-l">평균</span>${s.entered?`<span class="th-ccard-v" style="color:${idx<0?'var(--text)':color};">${s.avg}<small>명</small></span>`:`<span class="th-ccard-v" style="color:var(--text-muted);">–</span>`}
+        <span class="th-ccard-a">${s.n}번 개설</span>
         ${diff!==null?`<span class="th-ccard-d" style="color:${diff>=0?'#1B7F4B':'#c0392b'};">최근 ${s.last} ${diff>=0?'▲':'▼'}${Math.abs(diff)}</span>`:''}</div></div>`;};
   const cards=`<div class="th-ccards">${card('전체 과목','#8a8a99',allSt,-1,_th.course<0)}${vis.map(v=>card(_thShortName(v.name,v.lang),v.color,_thCourseStat(v.plist),v.i,_th.course===v.i,multiLang?`${_thLangTag(v.lang)} · ${v.days||''}`:v.days,v.names)).join('')}</div>`;
   const colorOf={};courses.forEach((co,i)=>co.list.forEach(c=>colorOf[c.id]=co.color));
@@ -6705,34 +6711,43 @@ function _thChartClass(cs,W){
       <text x="${x+bw/2}" y="204" text-anchor="middle" font-size="10" style="fill:var(--text-muted);opacity:.75;">${sn.length>6?sn.slice(0,6)+'…':sn}</text></g>`;}).join('')}</svg>`;
 }
 function _thChartYear(cs,W){
+  // 연도별 수업당 평균 (수업 시작 연도 기준, 개강 예정 수업은 평균에서 제외)
   const ys={};
-  cs.forEach(c=>{const y=(c.dateStart||'').slice(0,4);if(!y)return;ys[y]=ys[y]||{n:0,sum:0,soon:0,miss:0};ys[y].n++;
-    const v=_thHC(c);if(v===null){if(_thSt(c)!=='soon')ys[y].miss++;return;}if(_thSt(c)==='soon')ys[y].soon+=v;else ys[y].sum+=v;});
+  cs.forEach(c=>{const y=(c.dateStart||'').slice(0,4);if(!y)return;ys[y]=ys[y]||{n:0,vals:[],soon:0};ys[y].n++;
+    if(_thSt(c)==='soon'){ys[y].soon++;return;}const v=_thHC(c);if(v!==null)ys[y].vals.push(v);});
   const keys=Object.keys(ys).sort();
   if(!keys.length) return `<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">수업 시작일이 등록된 수업이 없습니다</div>`;
-  const max=Math.max(1,...keys.map(k=>ys[k].sum+ys[k].soon));
+  keys.forEach(k=>{const v=ys[k].vals;ys[k].avg=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null;});
+  const max=Math.max(1,...keys.map(k=>ys[k].avg||0));
   const bw=Math.min(110,Math.max(60,Math.floor((W-40)/keys.length)-50)),gap=Math.max(30,Math.min(80,Math.floor((W-40)/keys.length)-bw));
   const SW=Math.max(W,keys.length*(bw+gap)+40),H=235,base=180;
+  let prevAvg=null;
   return `<svg width="${SW}" height="${H}" style="display:block;"><line x1="10" y1="${base}" x2="${SW-10}" y2="${base}" style="stroke:var(--border);"/>${keys.map((k,i)=>{
-    const y=ys[k];const x=30+i*(bw+gap);const h1=Math.round(y.sum/max*135),h2=Math.round(y.soon/max*135);
-    const prev=i?ys[keys[i-1]].sum:0;const diff=(i&&prev&&y.sum)?Math.round((y.sum-prev)/prev*100):null;
-    const top=base-h1-h2;
-    return `${h2?`<rect x="${x}" y="${top}" width="${bw}" height="${h2}" rx="6" fill="#8fb3ef"/>`:''}${h1?`<rect x="${x}" y="${base-h1}" width="${bw}" height="${h1}" rx="${h2?0:6}" fill="#e85d9a"/>`:''}
-      <text x="${x+bw/2}" y="${top-8}" text-anchor="middle" font-size="16" font-weight="900" style="fill:${y.sum?'var(--text)':'#3d6fc0'};">${y.sum?y.sum+'명':(y.soon?'예정 '+y.soon+'명':'0명')}${y.sum&&y.soon?`<tspan font-size="11" style="fill:#5b82c9;"> +예정 ${y.soon}</tspan>`:''}</text>
+    const y=ys[k];const x=30+i*(bw+gap);
+    const diff=(y.avg!==null&&prevAvg)?Math.round((y.avg-prevAvg)/prevAvg*100):null; if(y.avg!==null) prevAvg=y.avg;
+    if(y.avg===null){ // 평균을 낼 수 없는 해 (개강 예정만 있거나 인원 미입력)
+      return `<rect x="${x}" y="${base-28}" width="${bw}" height="28" rx="6" fill="none" stroke="#8fb3ef" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="${x+bw/2}" y="${base-36}" text-anchor="middle" font-size="13" font-weight="800" style="fill:#3d6fc0;">${y.soon?'개강 예정':'–'}</text>
+        <text x="${x+bw/2}" y="${base+20}" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--text);">${k}년</text>
+        <text x="${x+bw/2}" y="${base+37}" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">수업 ${y.n}개</text>`;}
+    const h=Math.max(3,Math.round(y.avg/max*135));const top=base-h;
+    return `<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="6" fill="#e85d9a"/>
+      <text x="${x+bw/2}" y="${top-8}" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--text);">평균 ${y.avg}명</text>
       ${diff!==null?`<text x="${x+bw/2}" y="${top-28}" text-anchor="middle" font-size="11" font-weight="800" style="fill:${diff>=0?'#1B7F4B':'#c0392b'};">${diff>=0?'▲':'▼'} 작년보다 ${Math.abs(diff)}%</text>`:''}
       <text x="${x+bw/2}" y="${base+20}" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--text);">${k}년</text>
-      <text x="${x+bw/2}" y="${base+37}" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">수업 ${y.n}개${y.miss?` · 미입력 ${y.miss}`:''}</text>`;}).join('')}</svg>`;
+      <text x="${x+bw/2}" y="${base+37}" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">수업 ${y.n}개${y.soon?` (예정 ${y.soon})`:''}</text>`;}).join('')}</svg>`;
 }
 function _thChartTeachers(){
-  const rows=_thEntries.map((e,i)=>{const inP=_thCatsOf(e).filter(_thInPeriod);const cs=inP.filter(c=>_thSt(c)!=='soon');return {e,i,sum:cs.reduce((n,c)=>n+(_thHC(c)||0),0),n:inP.length};})
-    .filter(r=>r.n).sort((a,b)=>b.sum-a.sum||a.e.name.localeCompare(b.e.name,'ko'));
+  const rows=_thEntries.map((e,i)=>{const inP=_thCatsOf(e).filter(_thInPeriod);const v=inP.filter(c=>_thSt(c)!=='soon').map(_thHC).filter(x=>x!==null);
+      return {e,i,avg:v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:0,has:v.length>0,n:inP.length};})
+    .filter(r=>r.n).sort((a,b)=>b.avg-a.avg||a.e.name.localeCompare(b.e.name,'ko'));
   if(!rows.length) return `<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">이 기간에 진행한 수업이 없습니다</div>`;
-  const max=Math.max(1,...rows.map(r=>r.sum));
+  const max=Math.max(1,...rows.map(r=>r.avg));
   return `<div style="display:flex;flex-direction:column;gap:6px;padding:4px 8px;">${rows.map((r,k)=>{const sel=r.e.key===_th.sel;const color=SC[r.e.lang]||'#6c8aff';
     return `<div class="th-rank${sel?' on':''}" onclick="thSelect(${r.i})"><span class="th-rank-n">${k+1}</span>
       <span class="th-rank-name">${r.e.lang!=='기타'?flagInline(r.e.lang):''}${r.e.name}</span>
-      <div class="th-rank-bar"><div style="width:${Math.max(2,Math.round(r.sum/max*100))}%;background:${sel?'#e85d9a':color+'77'};"></div></div>
-      <span class="th-rank-v">${r.sum}명 <small>· ${r.n}개</small></span></div>`;}).join('')}</div>`;
+      <div class="th-rank-bar"><div style="width:${Math.max(2,Math.round(r.avg/max*100))}%;background:${sel?'#e85d9a':color+'77'};"></div></div>
+      <span class="th-rank-v">${r.has?'평균 '+r.avg+'명':'–'} <small>· ${r.n}개</small></span></div>`;}).join('')}</div>`;
 }
 function _thHcBtn(c){const v=_thHC(c);const st=_thSt(c);
   return `<button class="th-hc-btn" onclick="thEditHC('${c.id}',this)" title="눌러서 수강 인원 입력">${v===null?'<span class="th-hc-empty">+ 입력</span>':`<span style="color:${st==='ended'?'var(--text)':'var(--admin)'};">${v}명</span>`}</button>`;}
@@ -6774,7 +6789,7 @@ function _thSeriesHtml(cs){
     return `<div class="th-series${live?' live':''}">
       <div class="th-series-h"><span style="width:30px;height:20px;border-radius:4px;overflow:hidden;display:inline-flex;">${flagImg(list[0].subject,20)}</span>
         <span class="th-series-name">${multiLang?_thShortName(gr.name,list[0].subject):gr.name}</span>${multiLang||gr.days?`<span class="th-ccard-days" style="font-size:12px;">${multiLang?_thLangTag(list[0].subject)+(gr.days?' · ':''):''}${gr.days?gr.days+'요일':''}</span>`:''}
-        <span class="th-series-sub">${n}번 개설 · 누적 <b style="color:var(--admin);">${sum}명</b> · 평균 ${avg}명${started.length>nums.length?` · <span style="color:var(--danger);">미입력 ${started.length-nums.length}</span>`:''}</span></div>
+        <span class="th-series-sub">${n}번 개설 · 평균 <b style="color:var(--admin);font-size:14px;">${nums.length?avg+'명':'–'}</b></span></div>
       ${gr.names.length>1?`<div class="th-series-names">같이 묶인 수업 이름: ${gr.names.join(' · ')}</div>`:''}
       <div style="overflow-x:auto;"><svg width="${SW}" height="${H}" style="display:block;">${grid}${avgLine}${bars}</svg></div></div>`;}).join('');
 }
@@ -6789,14 +6804,14 @@ function _thCmpRows(){
     const cs=inP.filter(c=>_thSt(c)!=='soon');
     const nums=cs.map(_thHC).filter(v=>v!==null);const sum=nums.reduce((a,b)=>a+b,0);
     return {e,i,n:inP.length,soon:inP.length-cs.length,entered:nums.length,sum,avg:nums.length?Math.round(sum/nums.length*10)/10:0,miss:cs.length-nums.length,
-      y1:all.filter(c=>_thSt(c)!=='soon'&&(c.dateStart||'')>=y1).reduce((a,c)=>a+(_thHC(c)||0),0),
+      y1:(()=>{const v=all.filter(c=>_thSt(c)!=='soon'&&(c.dateStart||'')>=y1).map(_thHC).filter(x=>x!==null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:0;})(),
       live:all.filter(c=>_thSt(c)==='live').length,langs:_thLangsOf(all)};})
     .filter(r=>r.n);
 }
 function thCmpLang(l){_th.cmpLang=l;_thRenderCompare();}
 function thCmpMetric(m){_th.cmpMetric=m;_th.cmpSort=m;_thRenderCompare();}
 function thCmpPeriod(p){_th.cmpPeriod=p;_thRenderCompare();}
-function thCmpSort(k){if(['n','sum','avg'].includes(k))_th.cmpMetric=k;_th.cmpSort=k;_thRenderCompare();}
+function thCmpSort(k){if(['n','avg'].includes(k))_th.cmpMetric=k;_th.cmpSort=k;_thRenderCompare();}
 function _thRenderCompare(){
   const box=document.getElementById('thDetail'); if(!box) return;
   const order=[...Object.keys(SUBJECT_CODE),'기타'];const rank=l=>{const i=order.indexOf(l);return i<0?90:i;};
@@ -6804,6 +6819,8 @@ function _thRenderCompare(){
   const langs=_thLangsOf(withCls.flatMap(e=>_thCatsOf(e)));
   if(_th.cmpLang!=='전체'&&!langs.includes(_th.cmpLang)) _th.cmpLang='전체';
   const rows=_thCmpRows();
+  if(!['avg','n'].includes(_th.cmpMetric)) _th.cmpMetric='avg';
+  if(!['avg','n','y1','live','name'].includes(_th.cmpSort)) _th.cmpSort=_th.cmpMetric;
   const mk=_th.cmpMetric, unit=mk==='n'?'개':'명';
   const tot=rows.reduce((a,r)=>a+r.sum,0), totN=rows.reduce((a,r)=>a+r.entered,0), miss=rows.reduce((a,r)=>a+r.miss,0);
   const chips=['전체',...langs].map(l=>{const cnt=l==='전체'?withCls.length:withCls.filter(e=>_thCatsOf(e).some(c=>c.subject===l)).length;
@@ -6814,29 +6831,28 @@ function _thRenderCompare(){
     return `<div class="th-crank" onclick="thSelect(${r.i})" title="${r.e.name} 히스토리 보기"><span class="th-rank-n">${k+1}</span>${_thAvatar(r.e,30)}
       <span class="th-crank-name">${r.e.name}</span>
       <div class="th-rank-bar"><div style="width:${Math.max(2,Math.round(r[mk]/max*100))}%;background:${color}99;"></div></div>
-      <span class="th-rank-v">${r[mk]}${unit}${mk!=='n'?` <small>· ${r.n}개</small>`:''}</span></div>`;}).join('');
+      <span class="th-rank-v">${mk==='avg'&&!r.entered?'–':r[mk]+unit}${mk!=='n'?` <small>· ${r.n}개</small>`:` <small>· 평균 ${r.entered?r.avg+'명':'–'}</small>`}</span></div>`;}).join('');
   const sk=_th.cmpSort;
   const sorted=rows.slice().sort((a,b)=>sk==='name'?a.e.name.localeCompare(b.e.name,'ko'):(b[sk]-a[sk]||a.e.name.localeCompare(b.e.name,'ko')));
   const th=(k,l)=>`<span class="th-csort${k===sk?' on':''}" onclick="thCmpSort('${k}')">${l}${k===sk?' ▼':''}</span>`;
   const table=`<div class="th-table-wrap"><div class="th-ctable">
-    <div class="th-ctr th-cth"><span></span>${th('name','강사')}<span>언어</span>${th('n','수업 수')}${th('sum','누적 인원')}${th('avg','수업당 평균')}${th('y1','최근 1년')}${th('live','진행중')}</div>
+    <div class="th-ctr th-cth"><span></span>${th('name','강사')}<span>언어</span>${th('avg','수업당 평균')}${th('n','수업 수')}${th('y1','최근 1년 평균')}${th('live','진행중')}</div>
     ${sorted.map((r,k)=>`<div class="th-ctr" onclick="thSelect(${r.i})" title="${r.e.name} 히스토리 보기">
       <span style="color:var(--text-muted);font-weight:700;">${k+1}</span>
       <span style="display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;">${_thAvatar(r.e,26)}<b style="overflow:hidden;text-overflow:ellipsis;">${r.e.name}</b></span>
       <span style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;overflow:hidden;" title="${r.langs.join(', ')}">${r.langs.length>1?r.langs.map(l=>flagInline(l)).join('')+' '+r.langs.length+'개 언어':(r.langs[0]?_thLangTag(r.langs[0]):'-')}</span>
+      <span class="th-cavg${sk==='avg'?' hl':''}">${r.entered?r.avg+'명':'–'}</span>
       <span${sk==='n'?' class="hl"':''}>${r.n}개${r.soon?` <small style="color:#3d6fc0;font-weight:600;">예정 ${r.soon}</small>`:''}</span>
-      <span${sk==='sum'?' class="hl"':''}>${r.sum}명${r.miss?` <small style="color:var(--danger);font-weight:600;">미입력 ${r.miss}</small>`:''}</span>
-      <span${sk==='avg'?' class="hl"':''}>${r.avg}명</span>
-      <span${sk==='y1'?' class="hl"':''}>${r.y1}명</span>
+      <span${sk==='y1'?' class="hl"':''}>${r.y1?r.y1+'명':'–'}</span>
       <span>${r.live?`<span class="th-badge" style="background:#E3F6EC;color:#1B7F4B;">${r.live}개</span>`:'<span style="color:var(--text-muted);">-</span>'}</span></div>`).join('')}
   </div></div>`;
   box.innerHTML=`<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font-size:24px;font-weight:900;">📊 전체 강사 비교</span>
-      <span style="font-size:13px;color:var(--text-muted);">${_th.cmpLang==='전체'?'전체':_th.cmpLang} 강사 ${rows.length}명 · 누적 ${tot}명${totN?` · 수업당 평균 ${Math.round(tot/totN*10)/10}명`:''}</span></div>
+      <span style="font-size:13px;color:var(--text-muted);">${_th.cmpLang==='전체'?'전체':_th.cmpLang} 강사 ${rows.length}명${totN?` · 전체 수업당 평균 <b style="color:var(--admin);">${Math.round(tot/totN*10)/10}명</b>`:''}</span></div>
     <div class="th-cfilter" style="align-items:flex-start;"><span class="th-cfl" style="padding-top:6px;">언어</span><div class="th-chips" style="flex-wrap:wrap;flex:1;min-width:0;">${chips}</div></div>
-    <div class="th-cfilter"><span class="th-cfl">기준</span>${_thSeg([['sum','누적 인원'],['avg','수업당 평균'],['n','수업 수']],mk,'thCmpMetric')}
+    <div class="th-cfilter"><span class="th-cfl">기준</span>${_thSeg([['avg','수업당 평균'],['n','수업 수']],mk,'thCmpMetric')}
       <div class="th-chips" style="margin-left:auto;">${[['1y','최근 1년'],['all','전체 기간']].map(([k,l])=>`<div class="${_th.cmpPeriod===k?'on':''}" onclick="thCmpPeriod('${k}')">${l}</div>`).join('')}</div></div>
     ${rows.length?`<div class="th-chart" style="padding:14px 12px;margin-top:6px;"><div style="display:flex;flex-direction:column;gap:7px;">${bars}</div></div>
-    <div class="th-legend"><span>${_th.cmpPeriod==='1y'?'최근 1년':'전체 기간'} · 수업 수는 개강 예정 포함, 인원·평균은 개강한 수업 기준${miss?` · 인원 미입력 수업 ${miss}개는 합계·평균에서 빠져 있어요`:''} · 강사를 누르면 그 강사 히스토리로 이동</span></div>
+    <div class="th-legend"><span>${_th.cmpPeriod==='1y'?'최근 1년':'전체 기간'} · 수업당 평균 = 인원을 입력한 개강 수업 기준 · 수업 수는 개강 예정 포함 · 강사를 누르면 그 강사 히스토리로 이동</span></div>
     <div class="th-ctrl" style="margin-top:22px;"><span style="font-size:14px;font-weight:800;color:var(--text-muted);">한눈에 비교 <span style="font-weight:500;font-size:12px;">· 제목을 누르면 그 기준으로 정렬</span></span></div>
     ${table}`:`<div style="padding:50px 10px;text-align:center;color:var(--text-muted);font-size:14px;">이 조건에 해당하는 수업이 없습니다</div>`}`;
 }

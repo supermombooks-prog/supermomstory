@@ -508,6 +508,8 @@ body::after{content:'';position:fixed;bottom:-200px;right:-200px;width:600px;hei
 .th-ccard-h{display:flex;align-items:center;gap:6px;font-size:14px;}
 .th-ccard-h b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .th-ccard-n{font-size:11px;color:var(--text-muted);margin-left:auto;flex-shrink:0;}
+.th-ccard-days{font-size:11px;font-weight:700;color:var(--text-muted);background:var(--surface2);padding:1px 7px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.th-series-names{font-size:11px;color:var(--text-muted);margin:-6px 0 8px 40px;}
 .th-ccard-b{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap;}
 .th-ccard-v{font-size:20px;font-weight:900;}
 .th-ccard-v small{font-size:11px;}
@@ -6501,7 +6503,27 @@ function _thDays(c){return (c.days||[]).map(d=>DN[d]).join('·');}
 function _thTimeS(c){const g=(c.groups||[])[0];return g?formatKoreanTime(g.start):'';}
 function _thSess(c){try{return getTotalSessions(c)||'-';}catch(e){return c.totalSessions||'-';}}
 // 수업 이름에서 기간 표시(25봄반, 여름반, 12월반, (가을) 등)를 빼서 같은 수업끼리 묶음
-function _thSeriesName(name){return (name||'').replace(/\s*\(.*?\)\s*/g,' ').replace(/\s*\d{0,4}\s*(봄|여름|가을|겨울|\d{1,2}월)\s*(신규)?\s*반?/g,'').replace(/\s+/g,' ').trim()||name;}
+function _thSeriesName(name){
+  // 화면에 보일 과목 이름: '1기·2차·시즌2·봄반·12월반·(괄호)' 같은 기수/기간 표시를 뺌
+  let s=(name||'');
+  s=s.replace(/[\(\[（【].*?[\)\]）】]/g,' ');
+  s=s.replace(/\b(season|part|vol\.?)\s*\d+/gi,' ').replace(/(시즌|파트)\s*\d+/g,' ');
+  s=s.replace(/\d+\s*(기수|기|차|학기)(?![가-힣])/g,' ');
+  s=s.replace(/\d{2,4}\s*년/g,' ');
+  s=s.replace(/\d{0,4}\s*(봄|여름|가을|겨울|\d{1,2}월)\s*(학기)?\s*(신규)?\s*반?(?![가-힣])/g,' ');
+  s=s.replace(/(^|\s)(신규|모집)(?=\s|$)/g,' ');
+  s=s.replace(/[\s\-·_~:,]+$/,'').replace(/\s+/g,' ').trim();
+  return s||name;
+}
+// 과목 묶기: 같은 강사(이미 강사별로 나뉨) + 같은 언어 + 같은 요일이면 같은 과목. 요일이 없으면 이름으로.
+function _thCourseKey(c){const d=(c.days||[]).map(Number).sort((a,b)=>a-b);return (c.subject||'')+'|'+(d.length?'d:'+d.join(','):'n:'+_thSeriesName(c.name));}
+function _thCourseGroups(cs){
+  const g={};cs.forEach(c=>{const k=_thCourseKey(c);(g[k]=g[k]||[]).push(c);});
+  return Object.keys(g).map(k=>{const list=g[k].slice().sort((a,b)=>(a.dateStart||'').localeCompare(b.dateStart||''));
+    const latest=list[list.length-1];
+    const names=[...new Set(list.slice().reverse().map(x=>_thSeriesName(x.name)))];
+    return {key:k,list,name:names[0],names,days:_thDays(latest)};});
+}
 function _thLang(t){return (t.subjects||[t.subject]).filter(Boolean)[0]||'기타';}
 function _thBuildEntries(){
   const names=new Set(S.teachers.map(t=>(t.name||'').trim()));
@@ -6620,9 +6642,8 @@ function _thDrawChart(e,cs){
 // ── 강사 안의 과목(같은 이름 수업 묶음) — 과목 카드 + 과목 색 막대 ──
 const _TH_PAL=['#e85d9a','#6c8aff','#f59e0b','#10b981','#9b6cff','#ef5350','#14b8c4','#a3a3a3'];
 function _thCourses(cs){
-  const g={};cs.forEach(c=>{const k=(c.subject||'')+'|'+_thSeriesName(c.name);(g[k]=g[k]||[]).push(c);});
-  return Object.keys(g).map(k=>{const list=g[k];const sum=list.filter(c=>_thSt(c)!=='soon').reduce((a,c)=>a+(_thHC(c)||0),0);
-      return {key:k,name:k.split('|')[1],list,sumAll:sum,first:list.map(c=>c.dateStart).filter(Boolean).sort()[0]||''};})
+  return _thCourseGroups(cs).map(gr=>{const list=gr.list;const sum=list.filter(c=>_thSt(c)!=='soon').reduce((a,c)=>a+(_thHC(c)||0),0);
+      return {key:gr.key,name:gr.name,names:gr.names,days:gr.days,list,sumAll:sum,first:list.map(c=>c.dateStart).filter(Boolean).sort()[0]||''};})
     .sort((a,b)=>b.sumAll-a.sumAll||(a.first||'').localeCompare(b.first||''))
     .map((x,i)=>({...x,color:_TH_PAL[i%_TH_PAL.length]}));
 }
@@ -6641,12 +6662,12 @@ function _thChartCourse(cs,W){
   const vis=courses.map((co,i)=>({...co,i,plist:co.list.filter(_thInPeriod)})).filter(co=>co.plist.length);
   if(_th.course>=0&&!vis.some(v=>v.i===_th.course)) _th.course=-1;
   const allSt=_thCourseStat(inP);
-  const card=(name,color,s,idx,on)=>{const diff=(idx>=0&&s.last!==null&&s.prev!==null)?s.last-s.prev:null;
-    return `<div class="th-ccard${on?' on':''}" style="${on?`border-color:${color};box-shadow:0 4px 14px ${color}33;`:''}" onclick="thSetCourse(${idx})">
-      <div class="th-ccard-h"><span style="width:10px;height:10px;border-radius:3px;background:${color};flex-shrink:0;"></span><b>${name}</b><span class="th-ccard-n">${s.n}번</span></div>
+  const card=(name,color,s,idx,on,days,names)=>{const diff=(idx>=0&&s.last!==null&&s.prev!==null)?s.last-s.prev:null;
+    return `<div class="th-ccard${on?' on':''}" style="${on?`border-color:${color};box-shadow:0 4px 14px ${color}33;`:''}" onclick="thSetCourse(${idx})"${names&&names.length>1?` title="묶인 수업 이름: ${names.join(', ')}"`:''}>
+      <div class="th-ccard-h"><span style="width:10px;height:10px;border-radius:3px;background:${color};flex-shrink:0;"></span><b>${name}</b>${days?`<span class="th-ccard-days">${days}</span>`:''}<span class="th-ccard-n">${s.n}번</span></div>
       <div class="th-ccard-b"><span class="th-ccard-v" style="color:${idx<0?'var(--text)':color};">${s.sum}<small>명</small></span><span class="th-ccard-a">평균 ${s.avg}명</span>
         ${diff!==null?`<span class="th-ccard-d" style="color:${diff>=0?'#1B7F4B':'#c0392b'};">최근 ${s.last} ${diff>=0?'▲':'▼'}${Math.abs(diff)}</span>`:''}</div></div>`;};
-  const cards=`<div class="th-ccards">${card('전체 과목','#8a8a99',allSt,-1,_th.course<0)}${vis.map(v=>card(_thShortName(v.name,v.list[0].subject),v.color,_thCourseStat(v.plist),v.i,_th.course===v.i)).join('')}</div>`;
+  const cards=`<div class="th-ccards">${card('전체 과목','#8a8a99',allSt,-1,_th.course<0)}${vis.map(v=>card(_thShortName(v.name,v.list[0].subject),v.color,_thCourseStat(v.plist),v.i,_th.course===v.i,v.days,v.names)).join('')}</div>`;
   const colorOf={};courses.forEach((co,i)=>co.list.forEach(c=>colorOf[c.id]=co.color));
   const list=(_th.course<0?inP:courses[_th.course].list.filter(_thInPeriod)).slice().sort((a,b)=>(a.dateStart||'').localeCompare(b.dateStart||''));
   if(!list.length) return cards+`<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">이 기간에 진행한 수업이 없습니다</div>`;
@@ -6698,7 +6719,7 @@ function _thChartYear(cs,W){
       <text x="${x+bw/2}" y="${base+37}" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">수업 ${y.n}개${y.miss?` · 미입력 ${y.miss}`:''}</text>`;}).join('')}</svg>`;
 }
 function _thChartTeachers(){
-  const rows=_thEntries.map((e,i)=>{const cs=_thCatsOf(e).filter(c=>_thInPeriod(c)&&_thSt(c)!=='soon');return {e,i,sum:cs.reduce((n,c)=>n+(_thHC(c)||0),0),n:cs.length};})
+  const rows=_thEntries.map((e,i)=>{const inP=_thCatsOf(e).filter(_thInPeriod);const cs=inP.filter(c=>_thSt(c)!=='soon');return {e,i,sum:cs.reduce((n,c)=>n+(_thHC(c)||0),0),n:inP.length};})
     .filter(r=>r.n).sort((a,b)=>b.sum-a.sum||a.e.name.localeCompare(b.e.name,'ko'));
   if(!rows.length) return `<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">이 기간에 진행한 수업이 없습니다</div>`;
   const max=Math.max(1,...rows.map(r=>r.sum));
@@ -6722,13 +6743,12 @@ function _thTableHtml(cs){
 }
 function _thSeriesHtml(cs){
   // 수업별로 묶기 — 기수마다 세로 막대 + 평균선 (시안 A)
-  const g={};cs.forEach(c=>{const k=(c.subject||'')+'|'+_thSeriesName(c.name);(g[k]=g[k]||[]).push(c);});
-  const keys=Object.keys(g).sort((a,b)=>(g[b][0].dateStart||'').localeCompare(g[a][0].dateStart||''));
+  const groups=_thCourseGroups(cs).sort((a,b)=>(b.list[b.list.length-1].dateStart||'').localeCompare(a.list[a.list.length-1].dateStart||''));
   const d=document.getElementById('thDetail');
   const W=Math.max(280,(d?d.clientWidth:760)-(window.innerWidth<=900?32:52)-36);
   const nar=W<500;const col={live:'#22a565',soon:'#8fb3ef',ended:'#eba3c4'};
-  return keys.map(k=>{
-    const list=g[k].slice().reverse();const started=list.filter(c=>_thSt(c)!=='soon');
+  return groups.map(gr=>{
+    const list=gr.list;const started=list.filter(c=>_thSt(c)!=='soon');
     const nums=started.map(_thHC).filter(v=>v!==null);const sum=nums.reduce((a,b)=>a+b,0);
     const avg=nums.length?Math.round(sum/nums.length*10)/10:0;const live=list.some(c=>_thSt(c)==='live');
     const n=list.length;const max=Math.max(1,...list.map(c=>_thHC(c)||0));
@@ -6747,17 +6767,20 @@ function _thSeriesHtml(cs){
     const avgLine=avg?`<line x1="${left-6}" y1="${y(avg)}" x2="${SW-rsv}" y2="${y(avg)}" stroke="#e85d9a" stroke-width="1.2" stroke-dasharray="5 4" opacity=".75"/><text x="${SW-6}" y="${y(avg)+4}" text-anchor="end" font-size="${nar?10:11}" font-weight="800" fill="#e85d9a">평균 ${avg}명</text>`:'';
     return `<div class="th-series${live?' live':''}">
       <div class="th-series-h"><span style="width:30px;height:20px;border-radius:4px;overflow:hidden;display:inline-flex;">${flagImg(list[0].subject,20)}</span>
-        <span class="th-series-name">${k.split('|')[1]}</span>
+        <span class="th-series-name">${gr.name}</span>${gr.days?`<span class="th-ccard-days" style="font-size:12px;">${gr.days}요일</span>`:''}
         <span class="th-series-sub">${n}번 개설 · 누적 <b style="color:var(--admin);">${sum}명</b> · 평균 ${avg}명${started.length>nums.length?` · <span style="color:var(--danger);">미입력 ${started.length-nums.length}</span>`:''}</span></div>
+      ${gr.names.length>1?`<div class="th-series-names">같이 묶인 수업 이름: ${gr.names.join(' · ')}</div>`:''}
       <div style="overflow-x:auto;"><svg width="${SW}" height="${H}" style="display:block;">${grid}${avgLine}${bars}</svg></div></div>`;}).join('');
 }
 // ── 전체 강사 비교 화면 ──
 function _thCmpRows(){
   const d=new Date();d.setFullYear(d.getFullYear()-1);const y1=_hwYmd(d);
   return _thEntries.map((e,i)=>{const all=_thCatsOf(e);
-    const cs=all.filter(c=>_thSt(c)!=='soon'&&(_th.cmpPeriod!=='1y'||(c.dateStart||'')>=y1));
+    // 수업 수: 기간 안에 등록된 수업 전부(개강 예정 포함) / 인원·평균: 개강한 수업만
+    const inP=all.filter(c=>_th.cmpPeriod!=='1y'||(c.dateStart||'')>=y1);
+    const cs=inP.filter(c=>_thSt(c)!=='soon');
     const nums=cs.map(_thHC).filter(v=>v!==null);const sum=nums.reduce((a,b)=>a+b,0);
-    return {e,i,n:cs.length,sum,avg:nums.length?Math.round(sum/nums.length*10)/10:0,miss:cs.length-nums.length,
+    return {e,i,n:inP.length,soon:inP.length-cs.length,entered:nums.length,sum,avg:nums.length?Math.round(sum/nums.length*10)/10:0,miss:cs.length-nums.length,
       y1:all.filter(c=>_thSt(c)!=='soon'&&(c.dateStart||'')>=y1).reduce((a,c)=>a+(_thHC(c)||0),0),
       live:all.filter(c=>_thSt(c)==='live').length};})
     .filter(r=>r.n&&(_th.cmpLang==='전체'||r.e.lang===_th.cmpLang));
@@ -6774,7 +6797,7 @@ function _thRenderCompare(){
   if(_th.cmpLang!=='전체'&&!langs.includes(_th.cmpLang)) _th.cmpLang='전체';
   const rows=_thCmpRows();
   const mk=_th.cmpMetric, unit=mk==='n'?'개':'명';
-  const tot=rows.reduce((a,r)=>a+r.sum,0), totN=rows.reduce((a,r)=>a+r.n-r.miss,0), miss=rows.reduce((a,r)=>a+r.miss,0);
+  const tot=rows.reduce((a,r)=>a+r.sum,0), totN=rows.reduce((a,r)=>a+r.entered,0), miss=rows.reduce((a,r)=>a+r.miss,0);
   const chips=['전체',...langs].map(l=>{const cnt=l==='전체'?withCls.length:withCls.filter(e=>e.lang===l).length;
     return `<div class="${l===_th.cmpLang?'on':''}" onclick="thCmpLang('${l}')" style="display:inline-flex;align-items:center;gap:4px;">${l!=='전체'&&l!=='기타'?flagInline(l):''}${l} <span style="opacity:.7;font-weight:500;">${cnt}</span></div>`;}).join('');
   const byMetric=rows.slice().sort((a,b)=>b[mk]-a[mk]||a.e.name.localeCompare(b.e.name,'ko'));
@@ -6793,7 +6816,7 @@ function _thRenderCompare(){
       <span style="color:var(--text-muted);font-weight:700;">${k+1}</span>
       <span style="display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;">${_thAvatar(r.e,26)}<b style="overflow:hidden;text-overflow:ellipsis;">${r.e.name}</b></span>
       <span style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;">${r.e.lang!=='기타'?flagInline(r.e.lang):''}${r.e.lang}</span>
-      <span${sk==='n'?' class="hl"':''}>${r.n}개</span>
+      <span${sk==='n'?' class="hl"':''}>${r.n}개${r.soon?` <small style="color:#3d6fc0;font-weight:600;">예정 ${r.soon}</small>`:''}</span>
       <span${sk==='sum'?' class="hl"':''}>${r.sum}명${r.miss?` <small style="color:var(--danger);font-weight:600;">미입력 ${r.miss}</small>`:''}</span>
       <span${sk==='avg'?' class="hl"':''}>${r.avg}명</span>
       <span${sk==='y1'?' class="hl"':''}>${r.y1}명</span>
@@ -6805,7 +6828,7 @@ function _thRenderCompare(){
     <div class="th-cfilter"><span class="th-cfl">기준</span>${_thSeg([['sum','누적 인원'],['avg','수업당 평균'],['n','수업 수']],mk,'thCmpMetric')}
       <div class="th-chips" style="margin-left:auto;">${[['1y','최근 1년'],['all','전체 기간']].map(([k,l])=>`<div class="${_th.cmpPeriod===k?'on':''}" onclick="thCmpPeriod('${k}')">${l}</div>`).join('')}</div></div>
     ${rows.length?`<div class="th-chart" style="padding:14px 12px;margin-top:6px;"><div style="display:flex;flex-direction:column;gap:7px;">${bars}</div></div>
-    <div class="th-legend"><span>${_th.cmpPeriod==='1y'?'최근 1년':'전체 기간'} · 개강한 수업 기준${miss?` · 인원 미입력 수업 ${miss}개는 합계·평균에서 빠져 있어요`:''} · 강사를 누르면 그 강사 히스토리로 이동</span></div>
+    <div class="th-legend"><span>${_th.cmpPeriod==='1y'?'최근 1년':'전체 기간'} · 수업 수는 개강 예정 포함, 인원·평균은 개강한 수업 기준${miss?` · 인원 미입력 수업 ${miss}개는 합계·평균에서 빠져 있어요`:''} · 강사를 누르면 그 강사 히스토리로 이동</span></div>
     <div class="th-ctrl" style="margin-top:22px;"><span style="font-size:14px;font-weight:800;color:var(--text-muted);">한눈에 비교 <span style="font-weight:500;font-size:12px;">· 제목을 누르면 그 기준으로 정렬</span></span></div>
     ${table}`:`<div style="padding:50px 10px;text-align:center;color:var(--text-muted);font-size:14px;">이 조건에 해당하는 수업이 없습니다</div>`}`;
 }

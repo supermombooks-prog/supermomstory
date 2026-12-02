@@ -469,6 +469,105 @@ body::after{content:'';position:fixed;bottom:-200px;right:-200px;width:600px;hei
 .roster-entry:last-child{border-bottom:none;}
 .roster-name{font-size:13px;font-weight:600;min-width:80px;}
 .roster-contact{font-size:12px;color:var(--text-muted);}
+/* 강사 히스토리 */
+.th-wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;align-items:start;}
+.th-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);}
+.th-side{padding:12px;position:sticky;top:16px;}
+#thListBody{max-height:calc(100vh / var(--zf) - 200px);overflow-y:auto;}
+.th-main{padding:24px 26px;min-width:0;}
+.th-lang{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--text-muted);padding:10px 8px 4px;}
+.th-lang span{font-weight:500;}
+.th-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .15s;}
+.th-item:hover{background:var(--surface2);}
+.th-item.active{background:rgba(232,93,154,0.12);}
+.th-item-name{font-size:14px;font-weight:800;}
+.th-item.active .th-item-name{color:var(--admin);}
+.th-item-sub{font-size:11px;color:var(--text-muted);margin-top:1px;}
+.th-hidden{font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--surface2);color:var(--text-muted);}
+.th-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap;}
+.th-tiles{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.th-tile{flex:1;min-width:130px;background:var(--surface2);border-radius:12px;padding:12px 14px;}
+.th-tile-l{font-size:11px;font-weight:700;color:var(--text-muted);}
+.th-tile-v{font-size:24px;font-weight:900;margin-top:4px;}
+.th-tile-s{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.th-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;flex-wrap:wrap;}
+.th-seg{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;}
+.th-seg div{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;white-space:nowrap;}
+.th-seg div.on{background:var(--surface);color:var(--admin);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,0.08);}
+.th-chips{display:flex;gap:6px;}
+.th-chips div{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid var(--border);color:var(--text-muted);background:var(--surface);cursor:pointer;}
+.th-chips div.on{background:var(--admin);border-color:var(--admin);color:#fff;}
+.th-chart{background:var(--surface2);border-radius:12px;padding:12px 8px 6px;overflow-x:auto;}
+.th-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--text-muted);margin:6px 2px 0;}
+.th-rank{display:grid;grid-template-columns:24px 110px 1fr 92px;gap:10px;align-items:center;font-size:13px;cursor:pointer;padding:2px 4px;border-radius:6px;}
+.th-rank:hover{background:var(--surface);}
+.th-rank.on{font-weight:900;}
+.th-rank-n{color:var(--text-muted);font-weight:700;}
+.th-rank-name{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.th-rank-bar{height:18px;background:var(--surface);border-radius:6px;overflow:hidden;}
+.th-rank-bar div{height:100%;border-radius:6px;}
+.th-rank-v{text-align:right;white-space:nowrap;}
+.th-rank.on .th-rank-v{color:var(--admin);}
+.th-rank-v small{font-size:11px;color:var(--text-muted);font-weight:500;}
+.th-table-wrap{border:1px solid var(--border);border-radius:12px;overflow-x:auto;}
+.th-table{min-width:640px;}
+.th-tr{display:grid;grid-template-columns:116px minmax(150px,2fr) minmax(96px,1fr) 50px 86px 86px;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--border);font-size:13px;}
+.th-th{border-top:none;background:var(--surface2);font-size:11px;font-weight:800;color:var(--text-muted);}
+.th-tr.ended{color:var(--text-muted);}
+.th-td-date{font-size:12px;white-space:nowrap;}
+.th-td-name{display:flex;align-items:center;gap:6px;min-width:0;cursor:pointer;}
+.th-td-name b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.th-tr.ended .th-td-name b{font-weight:600;}
+.th-td-name:hover b{text-decoration:underline;}
+.th-td-time{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.th-hc-btn{background:none;border:1px dashed transparent;border-radius:8px;padding:3px 8px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;}
+.th-hc-btn:hover{border-color:var(--admin);background:rgba(232,93,154,0.06);}
+.th-hc-empty{font-size:12px;font-weight:700;color:var(--danger);}
+.th-hc-input{width:76px!important;margin:0!important;padding:5px 8px!important;font-size:14px!important;}
+.th-cfilter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.th-cfl{font-size:12px;font-weight:800;color:var(--text-muted);width:30px;flex-shrink:0;}
+.th-crank{display:grid;grid-template-columns:24px 30px 110px 1fr 100px;gap:10px;align-items:center;font-size:13px;cursor:pointer;padding:2px 4px;border-radius:8px;}
+.th-crank:hover{background:var(--surface);}
+.th-crank-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;}
+.th-ctable{min-width:660px;}
+.th-ctr{display:grid;grid-template-columns:30px minmax(96px,1.2fr) 76px 54px minmax(72px,0.9fr) 80px 76px 56px;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--border);font-size:13px;cursor:pointer;}
+.th-ctr:hover{background:var(--surface2);}
+.th-cth{border-top:none;background:var(--surface2);font-size:11px;font-weight:800;color:var(--text-muted);cursor:default;}
+.th-cth:hover{background:var(--surface2);}
+.th-csort{cursor:pointer;white-space:nowrap;}
+.th-csort:hover{color:var(--text);}
+.th-csort.on{color:var(--admin);}
+.th-ctr .hl{font-weight:900;color:var(--admin);}
+.th-series{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--surface);}
+.th-series.live{border-color:rgba(34,165,101,0.35);}
+.th-series-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.th-series-name{font-size:16px;font-weight:900;}
+.th-series-sub{font-size:12px;color:var(--text-muted);}
+@media(max-width:900px){
+  .th-wrap{grid-template-columns:1fr;}
+  .th-side{position:static;}
+  #thListBody{max-height:280px;}
+  .th-main{padding:18px 16px;}
+  .th-tile{min-width:calc(50% - 5px);}
+  .th-tile-v{font-size:20px;}
+  .th-rank{grid-template-columns:20px 84px 1fr 78px;font-size:12px;}
+  .th-crank{grid-template-columns:18px 26px 64px 1fr 74px;gap:7px;font-size:12px;}
+  .th-crank img,.th-crank>div:nth-child(2){width:26px!important;height:26px!important;font-size:11px!important;}
+  .th-ctable{min-width:0;}
+  .th-ctr{grid-template-columns:18px minmax(64px,1fr) 36px 50px 50px 40px;gap:6px;padding:9px 10px;font-size:12px;}
+  .th-ctr>span:nth-child(3),.th-ctr>span:nth-child(7){display:none!important;}
+  .th-ctr>span:nth-child(2)>*:first-child{display:none!important;}
+  .th-ctr small{display:none;}
+  .th-cth{font-size:10px;}
+  .th-table{min-width:0;}
+  .th-th{display:none;}
+  .th-tr{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name hc st" "date hc st";row-gap:2px;padding:10px 12px;}
+  .th-td-name{grid-area:name;}
+  .th-td-date{grid-area:date;font-size:11px;color:var(--text-muted);padding-left:30px;}
+  .th-td-hc{grid-area:hc;}
+  .th-td-st{grid-area:st;}
+  .th-td-time,.th-td-sess{display:none;}
+}
 
 /* ── GROUP ROWS ── */
 .group-row{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;}
@@ -607,7 +706,7 @@ border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:p
     <div class="nav-item admin-item" data-page="admin-teachers" onclick="navigateTo('admin-teachers')"><span class="nav-icon">👩‍🏫</span>강사 관리</div>
     <div class="nav-item admin-item" data-page="admin-enrollments" onclick="navigateTo('admin-enrollments')"><span class="nav-icon">📝</span>수강 신청 현황</div>
     <div class="nav-item admin-item" data-page="admin-notices" onclick="navigateTo('admin-notices')"><span class="nav-icon">📢</span>수업별 공지사항</div>
-    <div class="nav-item admin-item" data-page="admin-roster" onclick="navigateTo('admin-roster')"><span class="nav-icon">👥</span>수강생 명단</div>
+    <div class="nav-item admin-item" data-page="admin-thistory" onclick="navigateTo('admin-thistory')"><span class="nav-icon">📜</span>강사 히스토리</div>
     <div class="nav-item admin-item" data-page="admin-settings" onclick="navigateTo('admin-settings')"><span class="nav-icon">⚙️</span>Supabase 연동</div>
   </div>
 
@@ -809,8 +908,8 @@ border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:p
           <button class="btn btn-ghost" style="flex-direction:column;gap:6px;padding:14px 10px;height:auto;" onclick="navigateTo('admin-enrollments')">
             <span style="font-size:22px;">👥</span><span style="font-size:12px;">수강 현황</span>
           </button>
-          <button class="btn btn-ghost" style="flex-direction:column;gap:6px;padding:14px 10px;height:auto;" onclick="navigateTo('admin-roster')">
-            <span style="font-size:22px;">📝</span><span style="font-size:12px;">수강생 명단</span>
+          <button class="btn btn-ghost" style="flex-direction:column;gap:6px;padding:14px 10px;height:auto;" onclick="navigateTo('admin-thistory')">
+            <span style="font-size:22px;">📜</span><span style="font-size:12px;">강사 히스토리</span>
           </button>
           <button class="btn btn-ghost" style="flex-direction:column;gap:6px;padding:14px 10px;height:auto;" onclick="navigateTo('admin-teachers')">
             <span style="font-size:22px;">👩‍🏫</span><span style="font-size:12px;">강사 관리</span>
@@ -838,11 +937,6 @@ border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:p
       </div>
     </div>
 
-    <!-- 수업별 현황 -->
-    <div class="section">
-      <div class="section-header"><div class="section-title">📋 수업별 수강 현황</div></div>
-      <div class="section-body"><div style="display:flex;flex-direction:column;gap:10px;" id="adminCatalogSummary"></div></div>
-    </div>
   </div>
 
   <!-- ADMIN CATALOG -->
@@ -904,13 +998,13 @@ border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:p
     <div id="adminNoticesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;"></div>
   </div>
 
-  <!-- ADMIN ROSTER -->
-  <div class="page-view" id="page-admin-roster">
+  <!-- ADMIN TEACHER HISTORY -->
+  <div class="page-view" id="page-admin-thistory">
     <div class="admin-bar">🔑 관리자 모드</div><div style="height:22px;"></div>
     <div class="page-header">
-      <div><div class="page-title" style="color:var(--admin);">수강생 명단 👥</div><div class="page-sub">수업별 수강생 이름·연락처를 등록하고 관리하세요</div></div>
+      <div><div class="page-title" style="color:var(--admin);">강사 히스토리 📜</div><div class="page-sub">강사별로 지금까지 진행한 수업과 수강 인원을 한눈에 보세요</div></div>
     </div>
-    <div id="adminRosterGrid" style="display:flex;flex-direction:column;gap:16px;"></div>
+    <div id="thWrap" class="th-wrap"></div>
   </div>
 
   <!-- ADMIN SUPABASE SETTINGS -->
@@ -1114,6 +1208,10 @@ create policy "public write notices" on notices for all using (true);</div>
     <div class="form-grid">
       <div class="form-row"><label class="form-label">정원 (0=무제한)</label><input class="form-input" id="cat-capacity" type="number" value="0" min="0"></div>
       <div class="form-row"><label class="form-label">대상 연령</label><input class="form-input" id="cat-age" placeholder="예: 7~10세"></div>
+    </div>
+    <div class="form-row">
+      <label class="form-label">👥 수강 인원 <span style="font-weight:400;color:var(--text-muted);text-transform:none;">(실제로 수강한 인원 — 강사 히스토리에 쓰여요, 관리자만 보임)</span></label>
+      <input class="form-input" id="cat-headcount" type="number" min="0" inputmode="numeric" placeholder="모집이 끝나면 입력 (비워두면 '미입력')">
     </div>
     <div class="form-row"><label class="form-label">아이콘</label>
       <div class="icon-picker" id="cat-icon-picker">
@@ -1691,7 +1789,7 @@ function navigateTo(page){
   renderPage(page); renderSidebarKids();
 }
 function renderPage(p){
-  const map={dashboard:renderDashboard,enroll:renderEnroll,schedule:renderMonthlyCal,myclasses:renderMyClasses,history:renderHistory,print:renderPrint,'admin-dashboard':renderAdminDashboard,'admin-calendar':renderAdminCalendar,'admin-catalog':renderAdminCatalog,'admin-enrollments':renderAdminEnrollments,'admin-notices':renderAdminNotices,'admin-roster':renderAdminRoster,'admin-settings':renderAdminSettings,'teachers':renderTeachers,'admin-teachers':renderAdminTeachers};
+  const map={dashboard:renderDashboard,enroll:renderEnroll,schedule:renderMonthlyCal,myclasses:renderMyClasses,history:renderHistory,print:renderPrint,'admin-dashboard':renderAdminDashboard,'admin-calendar':renderAdminCalendar,'admin-catalog':renderAdminCatalog,'admin-enrollments':renderAdminEnrollments,'admin-notices':renderAdminNotices,'admin-thistory':renderTeacherHistory,'admin-settings':renderAdminSettings,'teachers':renderTeachers,'admin-teachers':renderAdminTeachers};
   map[p]?.();
 }
 
@@ -4121,6 +4219,7 @@ function openAddCatalog(){document.getElementById('catalogModal').dataset.editId
   document.getElementById('cat-curriculum-url').value='';
   document.getElementById('cat-subject').value='영어';
   document.getElementById('cat-capacity').value='0';
+  document.getElementById('cat-headcount').value='';
   populateTeacherSelect('','영어');
   initAllGroupRows(); // 10:00~22:50 전체 조 자동 생성
   document.querySelectorAll('#cat-days .day-toggle').forEach(d=>d.classList.remove('selected'));
@@ -4144,6 +4243,7 @@ function editCatalog(id){
   document.getElementById('cat-date-end').value=cat.dateEnd||'';
   document.getElementById('cat-subject').value=cat.subject||'영어';
   document.getElementById('cat-capacity').value=cat.capacity||0;
+  document.getElementById('cat-headcount').value=(cat.headcount===null||cat.headcount===undefined)?'':cat.headcount;
   document.getElementById('cat-total-sessions').value=cat.totalSessions||0;
   _modalVacDates=(S.vacations[cat.id]||[]).map(v=>typeof v==='string'?{date:v,groupId:null}:v);
   _vacMode='all'; _vacGroupIds=[];
@@ -4444,6 +4544,7 @@ function saveCatalog(){
     dateEnd:document.getElementById('cat-date-end').value,
     subject,
     capacity:parseInt(document.getElementById('cat-capacity').value)||0,
+    headcount:(v=>v===''?null:Math.max(0,parseInt(v)||0))(document.getElementById('cat-headcount').value.trim()),
     start,end,days,groups,icon,color:S.catColor,
     curriculumUrl:document.getElementById('cat-curriculum-url').value.trim()
   };
@@ -6364,10 +6465,308 @@ function clearAdminHist(type, catId){
 }
 
 // ═══════════════════════════════════════
-// FEATURE 3: ROSTER (Admin)
+// 강사 히스토리 (Admin) — 강사별로 진행한 모든 수업과 수강 인원
+// ═══════════════════════════════════════
+let _th={sel:'cmp',chart:'class',period:'all',list:'time',q:'',cmpLang:'전체',cmpMetric:'sum',cmpPeriod:'all',cmpSort:'sum'};
+let _thEntries=[];
+let _thResizeT=null;
+const _TH_ST={live:['진행중','#E3F6EC','#1B7F4B'],soon:['개강 예정','#E6F1FB','#0C447C'],ended:['종료','rgba(136,136,150,0.15)','var(--text-muted)']};
+function _thSt(c){const t=_hwYmd(new Date());if(c.dateEnd&&c.dateEnd<t)return'ended';if(c.dateStart&&c.dateStart>t)return'soon';return'live';}
+function _thBadge(c){const[t,bg,fg]=_TH_ST[_thSt(c)];return `<span class="th-badge" style="background:${bg};color:${fg};">${t}</span>`;}
+function _thHC(c){const v=c.headcount;return (v===null||v===undefined||v===''||isNaN(+v))?null:+v;}
+function _thYM(s){return s?`${s.slice(2,4)}.${+s.slice(5,7)}`:'';}
+function _thYMD(s){return s?`${s.slice(2,4)}.${+s.slice(5,7)}.${+s.slice(8,10)}`:'';}
+function _thDays(c){return (c.days||[]).map(d=>DN[d]).join('·');}
+function _thTimeS(c){const g=(c.groups||[])[0];return g?formatKoreanTime(g.start):'';}
+function _thSess(c){try{return getTotalSessions(c)||'-';}catch(e){return c.totalSessions||'-';}}
+// 수업 이름에서 기간 표시(25봄반, 여름반, 12월반, (가을) 등)를 빼서 같은 수업끼리 묶음
+function _thSeriesName(name){return (name||'').replace(/\s*\(.*?\)\s*/g,' ').replace(/\s*\d{0,4}\s*(봄|여름|가을|겨울|\d{1,2}월)\s*(신규)?\s*반?/g,'').replace(/\s+/g,' ').trim()||name;}
+function _thLang(t){return (t.subjects||[t.subject]).filter(Boolean)[0]||'기타';}
+function _thBuildEntries(){
+  const names=new Set(S.teachers.map(t=>(t.name||'').trim()));
+  const ents=S.teachers.map(t=>({key:'t:'+t.id,name:(t.name||'').trim(),t,lang:_thLang(t)}));
+  const others=[...new Set(S.catalog.map(c=>(c.teacher||'').trim()).filter(n=>!names.has(n)))];
+  others.forEach(n=>ents.push({key:'n:'+n,name:n||'강사 미정',raw:n,t:null,lang:'기타'}));
+  return ents;
+}
+function _thCatsOf(e){const nm=e.t?e.name:e.raw;return S.catalog.filter(c=>(c.teacher||'').trim()===nm).sort((a,b)=>(b.dateStart||'').localeCompare(a.dateStart||''));}
+function _thStats(cs){
+  const started=cs.filter(c=>_thSt(c)!=='soon');
+  const withHC=started.filter(c=>_thHC(c)!==null);
+  const sum=withHC.reduce((n,c)=>n+_thHC(c),0);
+  return {n:cs.length,live:cs.filter(c=>_thSt(c)==='live').length,soon:cs.filter(c=>_thSt(c)==='soon').length,
+    sum,avg:withHC.length?Math.round(sum/withHC.length*10)/10:0,missing:started.length-withHC.length,
+    first:cs.map(c=>c.dateStart).filter(Boolean).sort()[0]||''};
+}
+function _thAvatar(e,size){
+  if(e.t&&e.t.photo) return `<img src="${e.t.photo}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;flex-shrink:0;" onerror="this.style.visibility='hidden'">`;
+  const color=SC[e.lang]||'#e85d9a';
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color}22;color:${color};border:2px solid ${color}55;display:flex;align-items:center;justify-content:center;font-size:${Math.round(size*0.42)}px;font-weight:900;flex-shrink:0;">${(e.name||'?').slice(0,1)}</div>`;
+}
+function _thLangPills(e){
+  const subs=e.t?(e.t.subjects||[e.t.subject]).filter(Boolean):[...new Set(_thCatsOf(e).map(c=>c.subject).filter(Boolean))];
+  return subs.map(s=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:${SC[s]||'#6c8aff'};font-weight:700;background:${SC[s]||'#6c8aff'}18;padding:2px 10px;border-radius:20px;white-space:nowrap;">${flagInline(s)}${s}</span>`).join('');
+}
+function _thInPeriod(c){if(_th.period!=='1y')return true;const d=new Date();d.setFullYear(d.getFullYear()-1);return (c.dateStart||'')>=_hwYmd(d);}
+
+function renderTeacherHistory(){
+  const wrap=document.getElementById('thWrap'); if(!wrap) return;
+  _thEntries=_thBuildEntries();
+  if(!_thEntries.length){
+    wrap.innerHTML=`<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">📜</div><div class="empty-text">등록된 강사와 수업이 없습니다</div></div>`;
+    return;
+  }
+  if(_th.sel!=='cmp'&&!_thEntries.some(e=>e.key===_th.sel)) _th.sel='cmp';
+  wrap.innerHTML=`<div class="th-panel th-side">
+      <input class="form-input" id="thSearch" placeholder="🔍 강사 이름 검색" value="${_th.q.replace(/"/g,'&quot;')}" oninput="_th.q=this.value;_thRenderList()" style="margin:0 0 6px;">
+      <div id="thListBody"></div></div>
+    <div class="th-panel th-main" id="thDetail"></div>`;
+  _thRenderList();
+  _thRenderDetail();
+}
+function _thRenderList(){
+  const el=document.getElementById('thListBody'); if(!el) return;
+  const q=_th.q.trim().toLowerCase();
+  const order=[...Object.keys(SUBJECT_CODE),'기타'];
+  const rank=l=>{const i=order.indexOf(l);return i<0?90:i;};
+  const ents=_thEntries.filter(e=>!q||e.name.toLowerCase().includes(q));
+  const langs=[...new Set(ents.map(e=>e.lang))].sort((a,b)=>rank(a)-rank(b));
+  const cmpItem=`<div class="th-item${_th.sel==='cmp'?' active':''}" onclick="thSelectCmp()" style="margin-bottom:4px;">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff9ec7,#e85d9a);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📊</div>
+      <div><div class="th-item-name">전체 강사 비교</div><div class="th-item-sub">언어별 · 기간별 순위</div></div></div>`;
+  if(!ents.length){el.innerHTML=cmpItem+`<div style="padding:20px;text-align:center;font-size:13px;color:var(--text-muted);">검색 결과가 없습니다</div>`;return;}
+  el.innerHTML=cmpItem+langs.map(l=>{
+    const g=ents.filter(e=>e.lang===l).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+    return `<div class="th-lang">${l!=='기타'?flagInline(l):''}${l==='기타'?'기타 (강사 관리에 없는 이름)':l} <span>${g.length}명</span></div>`+g.map(e=>{
+      const cs=_thCatsOf(e);const s=_thStats(cs);const idx=_thEntries.indexOf(e);
+      return `<div class="th-item${e.key===_th.sel?' active':''}" onclick="thSelect(${idx})">${_thAvatar(e,38)}
+        <div style="flex:1;min-width:0;"><div class="th-item-name">${e.name}${s.live?' <span style="color:#22a565;font-size:10px;">●</span>':''}${e.t&&e.t.hidden?' <span class="th-hidden">숨김</span>':''}</div>
+        <div class="th-item-sub">${cs.length?`수업 ${s.n}개 · 누적 ${s.sum}명`:'진행한 수업 없음'}</div></div></div>`;}).join('');
+  }).join('');
+}
+function thSelect(i){const e=_thEntries[i];if(!e)return;_th.sel=e.key;_thRenderList();_thRenderDetail();
+  if(window.innerWidth<=900) document.getElementById('thDetail')?.scrollIntoView({behavior:'smooth',block:'start'});}
+function thSelectCmp(){_th.sel='cmp';_thRenderList();_thRenderDetail();
+  if(window.innerWidth<=900) document.getElementById('thDetail')?.scrollIntoView({behavior:'smooth',block:'start'});}
+function thSetChart(k){_th.chart=k;_thRenderDetail();}
+function thSetPeriod(k){_th.period=k;_thRenderDetail();}
+function thSetList(k){_th.list=k;_thRenderDetail();}
+function _thSeg(items,active,fn){return `<div class="th-seg">${items.map(([k,l])=>`<div class="${k===active?'on':''}" onclick="${fn}('${k}')">${l}</div>`).join('')}</div>`;}
+function _thTile(icon,label,val,sub,color){return `<div class="th-tile"><div class="th-tile-l">${icon} ${label}</div><div class="th-tile-v" style="${color?'color:'+color+';':''}">${val}</div>${sub?`<div class="th-tile-s">${sub}</div>`:''}</div>`;}
+function _thRenderDetail(){
+  const box=document.getElementById('thDetail'); if(!box) return;
+  if(_th.sel==='cmp'){_thRenderCompare();return;}
+  const e=_thEntries.find(x=>x.key===_th.sel);
+  if(!e){box.innerHTML='';return;}
+  const cs=_thCatsOf(e); const s=_thStats(cs);
+  const header=`<div style="display:flex;align-items:center;gap:16px;">${_thAvatar(e,72)}
+    <div style="min-width:0;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-size:26px;font-weight:900;">${e.name}</span>${_thLangPills(e)}</div>
+    ${e.t&&e.t.tagline?`<div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${e.t.tagline}</div>`:''}</div></div>
+    <div class="th-tiles">
+      ${_thTile('📚','총 수업',s.n+'개',[s.live?'진행중 '+s.live:'',s.soon?'예정 '+s.soon:''].filter(Boolean).join(' · '))}
+      ${_thTile('👥','누적 수강 인원',s.sum+'명',s.missing?`<span style="color:var(--danger);">인원 미입력 ${s.missing}개</span>`:'개강한 수업 기준','var(--admin)')}
+      ${_thTile('📊','수업당 평균',s.avg+'명')}
+      ${_thTile('🗓','첫 수업',s.first?`${s.first.slice(0,4)}.${+s.first.slice(5,7)}`:'-')}
+    </div>`;
+  if(!cs.length){box.innerHTML=header+`<div style="padding:40px 10px;text-align:center;color:var(--text-muted);font-size:14px;">아직 이 강사 이름으로 등록된 수업이 없습니다<br><span style="font-size:12px;">수업 카탈로그에서 강사 이름이 정확히 같은지 확인해주세요</span></div>`;return;}
+  const legend=_th.chart==='class'?`<span><b style="color:#eba3c4;">■</b> 종료</span><span><b style="color:#22a565;">■</b> 진행중</span><span><b style="color:#8fb3ef;">■</b> 개강 예정</span><span>점선 = 인원 미입력</span>`
+    :_th.chart==='year'?`<span><b style="color:#e85d9a;">■</b> 수강 인원 (개강한 수업)</span><span><b style="color:#8fb3ef;">■</b> 개강 예정 수업</span><span>수업 시작 연도 기준</span>`
+    :`<span>${_th.period==='1y'?'최근 1년':'전체 기간'} 누적 수강 인원 순위 · 개강 예정 수업 제외 · 이름을 누르면 그 강사로 이동</span>`;
+  box.innerHTML=header+`
+    <div class="th-ctrl">${_thSeg([['class','📊 수업별'],['year','📅 연도별'],['teachers','👩‍🏫 강사 비교']],_th.chart,'thSetChart')}
+      ${_th.chart==='year'?'':`<div class="th-chips">${[['1y','최근 1년'],['all','전체 기간']].map(([k,l])=>`<div class="${_th.period===k?'on':''}" onclick="thSetPeriod('${k}')">${l}</div>`).join('')}</div>`}</div>
+    <div class="th-chart" id="thChartBox"></div>
+    <div class="th-legend">${legend}</div>
+    <div class="th-ctrl" style="margin-top:22px;"><span style="font-size:14px;font-weight:800;color:var(--text-muted);">수업 히스토리 <span style="font-weight:500;font-size:12px;">· ${_th.list==='series'?'막대를 누르면 수업 수정 창':'수강 인원을 눌러서 바로 입력'}</span></span>
+      ${_thSeg([['time','🕒 시간순'],['series','📚 수업별로 묶기']],_th.list,'thSetList')}</div>
+    ${_th.list==='series'?_thSeriesHtml(cs):_thTableHtml(cs)}`;
+  _thDrawChart(e,cs);
+}
+function _thDrawChart(e,cs){
+  const box=document.getElementById('thChartBox'); if(!box) return;
+  const W=Math.max(300,box.clientWidth-16);
+  box.innerHTML=_th.chart==='year'?_thChartYear(cs,W):_th.chart==='teachers'?_thChartTeachers():_thChartClass(cs,W);
+}
+function _thChartClass(cs,W){
+  const list=cs.filter(_thInPeriod).slice().reverse();
+  if(!list.length) return `<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">이 기간에 진행한 수업이 없습니다</div>`;
+  const max=Math.max(1,...list.map(c=>_thHC(c)||0));
+  const slot=Math.max(46,Math.min(90,Math.floor((W-20)/list.length)));const bw=Math.round(slot*0.5);
+  const SW=Math.max(W,list.length*slot+20),H=215;
+  const col={live:'#22a565',soon:'#8fb3ef',ended:'#eba3c4'};
+  return `<svg width="${SW}" height="${H}" style="display:block;"><line x1="10" y1="170" x2="${SW-10}" y2="170" style="stroke:var(--border);"/>${list.map((c,i)=>{
+    const v=_thHC(c);const st=_thSt(c);const x=i*slot+20+(slot-bw)/2;const h=v===null?28:Math.max(2,Math.round(v/max*135));
+    const sn=_thSeriesName(c.name).replace(/^(영어|중국어|프랑스어|독일어|스페인어|일본어|이탈리아어|러시아어)\s*/,'');
+    return `<g style="cursor:pointer;" onclick="editCatalog('${c.id}')"><title>${c.name} · ${_thYMD(c.dateStart)}~${_thYMD(c.dateEnd)}</title>
+      ${v===null?`<rect x="${x}" y="${170-h}" width="${bw}" height="${h}" rx="6" fill="none" stroke="${col[st]}" stroke-width="1.5" stroke-dasharray="4 3"/>`
+        :`<rect x="${x}" y="${170-h}" width="${bw}" height="${h}" rx="6" fill="${col[st]}"/>`}
+      <text x="${x+bw/2}" y="${162-h}" text-anchor="middle" font-size="13" font-weight="800" style="fill:${v===null?'var(--text-muted)':'var(--text)'};">${v===null?'?':v}</text>
+      <text x="${x+bw/2}" y="188" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">${_thYM(c.dateStart)}</text>
+      <text x="${x+bw/2}" y="204" text-anchor="middle" font-size="10" style="fill:var(--text-muted);opacity:.75;">${sn.length>6?sn.slice(0,6)+'…':sn}</text></g>`;}).join('')}</svg>`;
+}
+function _thChartYear(cs,W){
+  const ys={};
+  cs.forEach(c=>{const y=(c.dateStart||'').slice(0,4);if(!y)return;ys[y]=ys[y]||{n:0,sum:0,soon:0,miss:0};ys[y].n++;
+    const v=_thHC(c);if(v===null){if(_thSt(c)!=='soon')ys[y].miss++;return;}if(_thSt(c)==='soon')ys[y].soon+=v;else ys[y].sum+=v;});
+  const keys=Object.keys(ys).sort();
+  if(!keys.length) return `<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">수업 시작일이 등록된 수업이 없습니다</div>`;
+  const max=Math.max(1,...keys.map(k=>ys[k].sum+ys[k].soon));
+  const bw=Math.min(110,Math.max(60,Math.floor((W-40)/keys.length)-50)),gap=Math.max(30,Math.min(80,Math.floor((W-40)/keys.length)-bw));
+  const SW=Math.max(W,keys.length*(bw+gap)+40),H=235,base=180;
+  return `<svg width="${SW}" height="${H}" style="display:block;"><line x1="10" y1="${base}" x2="${SW-10}" y2="${base}" style="stroke:var(--border);"/>${keys.map((k,i)=>{
+    const y=ys[k];const x=30+i*(bw+gap);const h1=Math.round(y.sum/max*135),h2=Math.round(y.soon/max*135);
+    const prev=i?ys[keys[i-1]].sum:0;const diff=(i&&prev&&y.sum)?Math.round((y.sum-prev)/prev*100):null;
+    const top=base-h1-h2;
+    return `${h2?`<rect x="${x}" y="${top}" width="${bw}" height="${h2}" rx="6" fill="#8fb3ef"/>`:''}${h1?`<rect x="${x}" y="${base-h1}" width="${bw}" height="${h1}" rx="${h2?0:6}" fill="#e85d9a"/>`:''}
+      <text x="${x+bw/2}" y="${top-8}" text-anchor="middle" font-size="16" font-weight="900" style="fill:${y.sum?'var(--text)':'#3d6fc0'};">${y.sum?y.sum+'명':(y.soon?'예정 '+y.soon+'명':'0명')}${y.sum&&y.soon?`<tspan font-size="11" style="fill:#5b82c9;"> +예정 ${y.soon}</tspan>`:''}</text>
+      ${diff!==null?`<text x="${x+bw/2}" y="${top-28}" text-anchor="middle" font-size="11" font-weight="800" style="fill:${diff>=0?'#1B7F4B':'#c0392b'};">${diff>=0?'▲':'▼'} 작년보다 ${Math.abs(diff)}%</text>`:''}
+      <text x="${x+bw/2}" y="${base+20}" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--text);">${k}년</text>
+      <text x="${x+bw/2}" y="${base+37}" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">수업 ${y.n}개${y.miss?` · 미입력 ${y.miss}`:''}</text>`;}).join('')}</svg>`;
+}
+function _thChartTeachers(){
+  const rows=_thEntries.map((e,i)=>{const cs=_thCatsOf(e).filter(c=>_thInPeriod(c)&&_thSt(c)!=='soon');return {e,i,sum:cs.reduce((n,c)=>n+(_thHC(c)||0),0),n:cs.length};})
+    .filter(r=>r.n).sort((a,b)=>b.sum-a.sum||a.e.name.localeCompare(b.e.name,'ko'));
+  if(!rows.length) return `<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;">이 기간에 진행한 수업이 없습니다</div>`;
+  const max=Math.max(1,...rows.map(r=>r.sum));
+  return `<div style="display:flex;flex-direction:column;gap:6px;padding:4px 8px;">${rows.map((r,k)=>{const sel=r.e.key===_th.sel;const color=SC[r.e.lang]||'#6c8aff';
+    return `<div class="th-rank${sel?' on':''}" onclick="thSelect(${r.i})"><span class="th-rank-n">${k+1}</span>
+      <span class="th-rank-name">${r.e.lang!=='기타'?flagInline(r.e.lang):''}${r.e.name}</span>
+      <div class="th-rank-bar"><div style="width:${Math.max(2,Math.round(r.sum/max*100))}%;background:${sel?'#e85d9a':color+'77'};"></div></div>
+      <span class="th-rank-v">${r.sum}명 <small>· ${r.n}개</small></span></div>`;}).join('')}</div>`;
+}
+function _thHcBtn(c){const v=_thHC(c);const st=_thSt(c);
+  return `<button class="th-hc-btn" onclick="thEditHC('${c.id}',this)" title="눌러서 수강 인원 입력">${v===null?'<span class="th-hc-empty">+ 입력</span>':`<span style="color:${st==='ended'?'var(--text)':'var(--admin)'};">${v}명</span>`}</button>`;}
+function _thTableHtml(cs){
+  return `<div class="th-table-wrap"><div class="th-table">
+    <div class="th-tr th-th"><span>기간</span><span>수업</span><span>요일 · 시간</span><span>회차</span><span>수강 인원</span><span>상태</span></div>
+    ${cs.map(c=>{const st=_thSt(c);return `<div class="th-tr${st==='ended'?' ended':''}">
+      <span class="th-td-date">${_thYMD(c.dateStart)} ~ ${_thYMD(c.dateEnd)}</span>
+      <span class="th-td-name" onclick="editCatalog('${c.id}')" title="눌러서 수업 수정"><span style="width:24px;height:16px;border-radius:3px;overflow:hidden;flex-shrink:0;display:inline-flex;">${flagImg(c.subject,16)}</span><b>${c.name}</b></span>
+      <span class="th-td-time">${_thDays(c)} · ${_thTimeS(c)}</span><span class="th-td-sess">${_thSess(c)}회</span>
+      <span class="th-td-hc">${_thHcBtn(c)}</span><span class="th-td-st">${_thBadge(c)}</span></div>`;}).join('')}
+  </div></div>`;
+}
+function _thSeriesHtml(cs){
+  // 수업별로 묶기 — 기수마다 세로 막대 + 평균선 (시안 A)
+  const g={};cs.forEach(c=>{const k=(c.subject||'')+'|'+_thSeriesName(c.name);(g[k]=g[k]||[]).push(c);});
+  const keys=Object.keys(g).sort((a,b)=>(g[b][0].dateStart||'').localeCompare(g[a][0].dateStart||''));
+  const d=document.getElementById('thDetail');
+  const W=Math.max(280,(d?d.clientWidth:760)-(window.innerWidth<=900?32:52)-36);
+  const nar=W<500;const col={live:'#22a565',soon:'#8fb3ef',ended:'#eba3c4'};
+  return keys.map(k=>{
+    const list=g[k].slice().reverse();const started=list.filter(c=>_thSt(c)!=='soon');
+    const nums=started.map(_thHC).filter(v=>v!==null);const sum=nums.reduce((a,b)=>a+b,0);
+    const avg=nums.length?Math.round(sum/nums.length*10)/10:0;const live=list.some(c=>_thSt(c)==='live');
+    const n=list.length;const max=Math.max(1,...list.map(c=>_thHC(c)||0));
+    const left=nar?30:40,rsv=nar?58:74,H=192,base=140,span=105;
+    const slot=Math.max(40,Math.min(110,Math.floor((W-left-rsv)/n)));const bw=Math.min(54,Math.round(slot*0.55));
+    const SW=Math.max(W,left+n*slot+rsv);const y=v=>base-Math.round(v/max*span);
+    const grid=[0,0.5,1].map(f=>`<line x1="${left-6}" y1="${base-Math.round(f*span)}" x2="${SW-rsv}" y2="${base-Math.round(f*span)}" style="stroke:var(--border);"/><text x="${left-10}" y="${base-Math.round(f*span)+4}" text-anchor="end" font-size="10" style="fill:var(--text-muted);">${Math.round(max*f)}</text>`).join('');
+    const bars=list.map((c,i)=>{const v=_thHC(c);const st=_thSt(c);const x=left+i*slot+(slot-bw)/2;const h=v===null?24:Math.max(2,base-y(v));
+      const vc=v===null?'var(--text-muted)':st==='live'?'#1B7F4B':st==='soon'?'#3d6fc0':'var(--text)';
+      return `<g style="cursor:pointer;" onclick="editCatalog('${c.id}')"><title>${c.name} · ${_thYMD(c.dateStart)} ~ ${_thYMD(c.dateEnd)}${v===null?' · 인원 미입력':' · '+v+'명'}</title>
+        <rect x="${x-4}" y="${base-span-24}" width="${bw+8}" height="${span+24}" fill="transparent"/>
+        ${v===null?`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="6" fill="none" stroke="${col[st]}" stroke-width="1.5" stroke-dasharray="4 3"/>`:`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="6" fill="${col[st]}"/>`}
+        <text x="${x+bw/2}" y="${base-h-8}" text-anchor="middle" font-size="${nar?13:15}" font-weight="900" style="fill:${vc};">${v===null?'?':v+'명'}</text>
+        <text x="${x+bw/2}" y="${base+18}" text-anchor="middle" font-size="11" style="fill:var(--text-muted);">${slot<86?_thYM(c.dateStart):_thYM(c.dateStart)+'~'+_thYM(c.dateEnd)}</text>
+        ${st!=='ended'?`<text x="${x+bw/2}" y="${base+34}" text-anchor="middle" font-size="10" font-weight="800" style="fill:${st==='live'?'#1B7F4B':'#3d6fc0'};">${st==='live'?'진행중':'개강 예정'}</text>`:''}</g>`;}).join('');
+    const avgLine=avg?`<line x1="${left-6}" y1="${y(avg)}" x2="${SW-rsv}" y2="${y(avg)}" stroke="#e85d9a" stroke-width="1.2" stroke-dasharray="5 4" opacity=".75"/><text x="${SW-6}" y="${y(avg)+4}" text-anchor="end" font-size="${nar?10:11}" font-weight="800" fill="#e85d9a">평균 ${avg}명</text>`:'';
+    return `<div class="th-series${live?' live':''}">
+      <div class="th-series-h"><span style="width:30px;height:20px;border-radius:4px;overflow:hidden;display:inline-flex;">${flagImg(list[0].subject,20)}</span>
+        <span class="th-series-name">${k.split('|')[1]}</span>
+        <span class="th-series-sub">${n}번 개설 · 누적 <b style="color:var(--admin);">${sum}명</b> · 평균 ${avg}명${started.length>nums.length?` · <span style="color:var(--danger);">미입력 ${started.length-nums.length}</span>`:''}</span></div>
+      <div style="overflow-x:auto;"><svg width="${SW}" height="${H}" style="display:block;">${grid}${avgLine}${bars}</svg></div></div>`;}).join('');
+}
+// ── 전체 강사 비교 화면 ──
+function _thCmpRows(){
+  const d=new Date();d.setFullYear(d.getFullYear()-1);const y1=_hwYmd(d);
+  return _thEntries.map((e,i)=>{const all=_thCatsOf(e);
+    const cs=all.filter(c=>_thSt(c)!=='soon'&&(_th.cmpPeriod!=='1y'||(c.dateStart||'')>=y1));
+    const nums=cs.map(_thHC).filter(v=>v!==null);const sum=nums.reduce((a,b)=>a+b,0);
+    return {e,i,n:cs.length,sum,avg:nums.length?Math.round(sum/nums.length*10)/10:0,miss:cs.length-nums.length,
+      y1:all.filter(c=>_thSt(c)!=='soon'&&(c.dateStart||'')>=y1).reduce((a,c)=>a+(_thHC(c)||0),0),
+      live:all.filter(c=>_thSt(c)==='live').length};})
+    .filter(r=>r.n&&(_th.cmpLang==='전체'||r.e.lang===_th.cmpLang));
+}
+function thCmpLang(l){_th.cmpLang=l;_thRenderCompare();}
+function thCmpMetric(m){_th.cmpMetric=m;_th.cmpSort=m;_thRenderCompare();}
+function thCmpPeriod(p){_th.cmpPeriod=p;_thRenderCompare();}
+function thCmpSort(k){if(['n','sum','avg'].includes(k))_th.cmpMetric=k;_th.cmpSort=k;_thRenderCompare();}
+function _thRenderCompare(){
+  const box=document.getElementById('thDetail'); if(!box) return;
+  const order=[...Object.keys(SUBJECT_CODE),'기타'];const rank=l=>{const i=order.indexOf(l);return i<0?90:i;};
+  const withCls=_thEntries.filter(e=>_thCatsOf(e).length);
+  const langs=[...new Set(withCls.map(e=>e.lang))].sort((a,b)=>rank(a)-rank(b));
+  if(_th.cmpLang!=='전체'&&!langs.includes(_th.cmpLang)) _th.cmpLang='전체';
+  const rows=_thCmpRows();
+  const mk=_th.cmpMetric, unit=mk==='n'?'개':'명';
+  const tot=rows.reduce((a,r)=>a+r.sum,0), totN=rows.reduce((a,r)=>a+r.n-r.miss,0), miss=rows.reduce((a,r)=>a+r.miss,0);
+  const chips=['전체',...langs].map(l=>{const cnt=l==='전체'?withCls.length:withCls.filter(e=>e.lang===l).length;
+    return `<div class="${l===_th.cmpLang?'on':''}" onclick="thCmpLang('${l}')" style="display:inline-flex;align-items:center;gap:4px;">${l!=='전체'&&l!=='기타'?flagInline(l):''}${l} <span style="opacity:.7;font-weight:500;">${cnt}</span></div>`;}).join('');
+  const byMetric=rows.slice().sort((a,b)=>b[mk]-a[mk]||a.e.name.localeCompare(b.e.name,'ko'));
+  const max=Math.max(1,...rows.map(r=>r[mk]));
+  const bars=byMetric.map((r,k)=>{const color=SC[r.e.lang]||'#6c8aff';
+    return `<div class="th-crank" onclick="thSelect(${r.i})" title="${r.e.name} 히스토리 보기"><span class="th-rank-n">${k+1}</span>${_thAvatar(r.e,30)}
+      <span class="th-crank-name">${r.e.name}</span>
+      <div class="th-rank-bar"><div style="width:${Math.max(2,Math.round(r[mk]/max*100))}%;background:${color}99;"></div></div>
+      <span class="th-rank-v">${r[mk]}${unit}${mk!=='n'?` <small>· ${r.n}개</small>`:''}</span></div>`;}).join('');
+  const sk=_th.cmpSort;
+  const sorted=rows.slice().sort((a,b)=>sk==='name'?a.e.name.localeCompare(b.e.name,'ko'):(b[sk]-a[sk]||a.e.name.localeCompare(b.e.name,'ko')));
+  const th=(k,l)=>`<span class="th-csort${k===sk?' on':''}" onclick="thCmpSort('${k}')">${l}${k===sk?' ▼':''}</span>`;
+  const table=`<div class="th-table-wrap"><div class="th-ctable">
+    <div class="th-ctr th-cth"><span></span>${th('name','강사')}<span>언어</span>${th('n','수업 수')}${th('sum','누적 인원')}${th('avg','수업당 평균')}${th('y1','최근 1년')}${th('live','진행중')}</div>
+    ${sorted.map((r,k)=>`<div class="th-ctr" onclick="thSelect(${r.i})" title="${r.e.name} 히스토리 보기">
+      <span style="color:var(--text-muted);font-weight:700;">${k+1}</span>
+      <span style="display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;">${_thAvatar(r.e,26)}<b style="overflow:hidden;text-overflow:ellipsis;">${r.e.name}</b></span>
+      <span style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;">${r.e.lang!=='기타'?flagInline(r.e.lang):''}${r.e.lang}</span>
+      <span${sk==='n'?' class="hl"':''}>${r.n}개</span>
+      <span${sk==='sum'?' class="hl"':''}>${r.sum}명${r.miss?` <small style="color:var(--danger);font-weight:600;">미입력 ${r.miss}</small>`:''}</span>
+      <span${sk==='avg'?' class="hl"':''}>${r.avg}명</span>
+      <span${sk==='y1'?' class="hl"':''}>${r.y1}명</span>
+      <span>${r.live?`<span class="th-badge" style="background:#E3F6EC;color:#1B7F4B;">${r.live}개</span>`:'<span style="color:var(--text-muted);">-</span>'}</span></div>`).join('')}
+  </div></div>`;
+  box.innerHTML=`<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;"><span style="font-size:24px;font-weight:900;">📊 전체 강사 비교</span>
+      <span style="font-size:13px;color:var(--text-muted);">${_th.cmpLang==='전체'?'전체':_th.cmpLang} 강사 ${rows.length}명 · 누적 ${tot}명${totN?` · 수업당 평균 ${Math.round(tot/totN*10)/10}명`:''}</span></div>
+    <div class="th-cfilter" style="align-items:flex-start;"><span class="th-cfl" style="padding-top:6px;">언어</span><div class="th-chips" style="flex-wrap:wrap;flex:1;min-width:0;">${chips}</div></div>
+    <div class="th-cfilter"><span class="th-cfl">기준</span>${_thSeg([['sum','누적 인원'],['avg','수업당 평균'],['n','수업 수']],mk,'thCmpMetric')}
+      <div class="th-chips" style="margin-left:auto;">${[['1y','최근 1년'],['all','전체 기간']].map(([k,l])=>`<div class="${_th.cmpPeriod===k?'on':''}" onclick="thCmpPeriod('${k}')">${l}</div>`).join('')}</div></div>
+    ${rows.length?`<div class="th-chart" style="padding:14px 12px;margin-top:6px;"><div style="display:flex;flex-direction:column;gap:7px;">${bars}</div></div>
+    <div class="th-legend"><span>${_th.cmpPeriod==='1y'?'최근 1년':'전체 기간'} · 개강한 수업 기준${miss?` · 인원 미입력 수업 ${miss}개는 합계·평균에서 빠져 있어요`:''} · 강사를 누르면 그 강사 히스토리로 이동</span></div>
+    <div class="th-ctrl" style="margin-top:22px;"><span style="font-size:14px;font-weight:800;color:var(--text-muted);">한눈에 비교 <span style="font-weight:500;font-size:12px;">· 제목을 누르면 그 기준으로 정렬</span></span></div>
+    ${table}`:`<div style="padding:50px 10px;text-align:center;color:var(--text-muted);font-size:14px;">이 조건에 해당하는 수업이 없습니다</div>`}`;
+}
+function thEditHC(id,btn){
+  const c=S.catalog.find(x=>x.id===id); if(!c||!btn) return;
+  const v=_thHC(c);
+  btn.outerHTML=`<input type="number" min="0" inputmode="numeric" class="form-input th-hc-input" id="thHcIn" value="${v===null?'':v}" placeholder="명"
+    onkeydown="if(event.key==='Enter'){this.blur();}else if(event.key==='Escape'){this.dataset.cancel='1';this.blur();}" onblur="thSaveHC('${id}',this)">`;
+  const inp=document.getElementById('thHcIn'); if(inp){inp.focus();inp.select();}
+}
+function thSaveHC(id,inp){
+  const c=S.catalog.find(x=>x.id===id);
+  if(c&&inp&&inp.dataset.cancel!=='1'){
+    const raw=(inp.value||'').trim();
+    const nv=raw===''?null:Math.max(0,parseInt(raw)||0);
+    if(nv!==_thHC(c)){
+      c.headcount=nv; save(); debouncedPushCatalog();
+      showToast(nv===null?'수강 인원을 지웠습니다':`✅ ${c.name} · ${nv}명 저장`);
+    }
+  }
+  _thRenderList(); _thRenderDetail();
+}
+let _thLastW=window.innerWidth;
+window.addEventListener('resize',()=>{clearTimeout(_thResizeT);_thResizeT=setTimeout(()=>{
+  // 모바일 키보드가 열릴 때(높이만 바뀜)나 인원 입력 중에는 다시 그리지 않음
+  if(window.innerWidth===_thLastW) return; _thLastW=window.innerWidth;
+  if(S.currentPage==='admin-thistory'&&!(document.activeElement&&document.activeElement.id==='thHcIn')) _thRenderDetail();
+},250);});
+
+// ═══════════════════════════════════════
+// FEATURE 3: ROSTER (Admin) — 메뉴에서는 빠졌지만 저장된 명단 데이터는 그대로 둠
 // ═══════════════════════════════════════
 function renderAdminRoster(){
   const el=document.getElementById('adminRosterGrid');
+  if(!el) return;
   if(!S.catalog.length){
     el.innerHTML=`<div class="empty-state"><div class="empty-icon">👥</div><div class="empty-text">등록된 수업이 없습니다</div></div>`;
     return;
